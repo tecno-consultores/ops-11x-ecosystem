@@ -1,0 +1,308 @@
+{
+  "$schema": "https://calm.finos.org/release/1.2/meta/calm.json",
+  "metadata": [
+    {
+      "qa-11x": {
+        "standard": "QA-11X v3.24",
+        "version": "1.0.0",
+        "project": "ops-11x-ecosystem",
+        "tier": "enterprise",
+        "owner": "Tecno Consultores"
+      }
+    }
+  ],
+  "unique-id": "ops-11x-ecosystem-architecture",
+  "name": "Ops-11X Sovereign Infrastructure & Tooling Family Control Plane (FINOS CALM)",
+  "description": "Declarative acyclic architecture for the 13-repository Ops-11X Sovereign Infrastructure & Tooling Family governed by tecno-consultores/ops-11x-ecosystem with strict MIT/GPL-2.0/GPL-3.0 license boundaries, Rule Zero ephemeral Docker verification, and read-only governance.",
+  "nodes": [
+    {
+      "unique-id": "ops-11x-ecosystem-control-plane",
+      "node-type": "system",
+      "name": "ops-11x-ecosystem (Global Governance Control Plane — MIT)",
+      "description": "Zero-runtime governance repository hosting the acyclic wave roadmap, frozen cross-repo contracts, EARS specs, suite changelog, FINOS CALM architecture, and offline QA-LAB-11X-STD verification."
+    },
+    {
+      "unique-id": "ops-11x-core",
+      "node-type": "service",
+      "name": "ops-11x (Core Infrastructure Orchestrator & MCP Engine — MIT)",
+      "description": "Sovereign DevSecOps orchestrator (@sinfallas/mcp-ops-11x, PyPI ops-11x, Debian/Ubuntu .deb, base-ops-11x Docker image) providing read-only infrastructure auditing, SARIF 2.1.0 hardening, and manual deploy-gate blueprints."
+    },
+    {
+      "unique-id": "hostgrid-platform",
+      "node-type": "service",
+      "name": "HostGrid (Multi-Host Sovereign Operations Platform — GPL-3.0-only)",
+      "description": "Isolated GPL-3.0-only platform (server, web, relay, CLI, agent) communicating exclusively via public CLI/HTTP/Docker contracts with zero code mixing into MIT repositories."
+    },
+    {
+      "unique-id": "mcp-infra-connectors",
+      "node-type": "service",
+      "name": "Standalone Infrastructure MCP Servers (MIT)",
+      "description": "Independent MIT npmjs + Official MCP Registry connectors: mcp-proxmox-rest, mcp-mikrotik-rest, and mcp-nginx-proxy-manager, each with 6-manifest SemVer parity and default read-only safe posture."
+    },
+    {
+      "unique-id": "mygit-cli",
+      "node-type": "service",
+      "name": "mygit (AI-Ready Safe Git CLI & PPA — GPL-2.0-only)",
+      "description": "Isolated GPL-2.0-only Python CLI and Launchpad PPA (.deb) enforcing QA-GIT-GATE-01, MYGIT_READ_ONLY=1, and structured JSON Git introspection with zero code mixing into MIT repositories."
+    },
+    {
+      "unique-id": "ops-11x-offline-labs",
+      "node-type": "service",
+      "name": "5 Dedicated Offline Verification Labs (QA-LAB-11X-STD)",
+      "description": "Deterministic zero-footprint offline testbeds (ops-11x-lab, hostgrid-lab, mcp-proxmox-lab, mcp-mikrotik-lab, mygit-lab) executed under serialized non-root Rule Zero Docker (--network none)."
+    },
+    {
+      "unique-id": "ops-11x-website",
+      "node-type": "system",
+      "name": "ops-11x-website (Static Landing Portal — MIT)",
+      "description": "Static multilingual marketing and architecture landing site (ops-11x.tecnoconsultores.net) reflecting frozen contracts and published releases without runtime secrets."
+    },
+    {
+      "unique-id": "docs-11x-portal-inbox",
+      "node-type": "system",
+      "name": "docs-11x Documentation Portal (Single-Writer Proposal Inbox)",
+      "description": "Unified bilingual technical documentation portal (docs-11x.tecnoconsultores.net) consuming secret-free SEC-06 Markdown proposals without direct cross-repo commits."
+    }
+  ],
+  "relationships": [
+    {
+      "unique-id": "rel-cp-governs-core",
+      "description": "Control plane defines acyclic wave roadmap, SemVer manifest parity, and frozen contracts for ops-11x.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "ops-11x-ecosystem-control-plane"
+          },
+          "destination": {
+            "node": "ops-11x-core"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-cp-governs-hostgrid",
+      "description": "Control plane enforces GPL-3.0-only boundary isolation, release parity, and Docker integration contracts for HostGrid.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "ops-11x-ecosystem-control-plane"
+          },
+          "destination": {
+            "node": "hostgrid-platform"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-cp-governs-mcps",
+      "description": "Control plane governs npmjs-only standalone MCP publishing, 6-manifest SemVer parity, and read-only default posture.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "ops-11x-ecosystem-control-plane"
+          },
+          "destination": {
+            "node": "mcp-infra-connectors"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-cp-governs-mygit",
+      "description": "Control plane enforces GPL-2.0-only isolation, QA-GIT-GATE-01 guardrails, and Launchpad PPA packaging parity for mygit.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "ops-11x-ecosystem-control-plane"
+          },
+          "destination": {
+            "node": "mygit-cli"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-cp-governs-labs",
+      "description": "Control plane enforces QA-LAB-11X-STD schema, zero-footprint SHA-256 verification, and forbid_silent_skip across all 5 offline labs.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "ops-11x-ecosystem-control-plane"
+          },
+          "destination": {
+            "node": "ops-11x-offline-labs"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-labs-verify-products",
+      "description": "Offline Rule Zero labs deterministically verify ops-11x, HostGrid, MCP connectors, and mygit without network access or live infrastructure.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "ops-11x-offline-labs"
+          },
+          "destination": {
+            "node": "ops-11x-core"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-cp-syncs-website",
+      "description": "Control plane supplies verified release facts and architecture summaries to the static ops-11x-website portal.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "ops-11x-ecosystem-control-plane"
+          },
+          "destination": {
+            "node": "ops-11x-website"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "rel-cp-proposes-docs",
+      "description": "Control plane submits secret-free SEC-06 Markdown proposals to the docs-11x single-writer inbox without writing tracked docs files.",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "ops-11x-ecosystem-control-plane"
+          },
+          "destination": {
+            "node": "docs-11x-portal-inbox"
+          }
+        }
+      }
+    }
+  ],
+  "controls": {
+    "ops-rule-zero": {
+      "enabled": true,
+      "description": "All governance lint, unit contract tests, and QA-LAB-11X-STD offline scenarios execute in serialized non-root ephemeral Docker containers (--rm --restart=no --cap-drop=ALL --network none --read-only) with zero /var/run/docker.sock mounts.",
+      "requirements": [
+        {
+          "requirement-url": "https://calm.finos.org/release/1.2/meta/control-requirement.json",
+          "config": {
+            "control-id": "OPS-RULE-ZERO",
+            "name": "Serialized Non-Root Ephemeral Docker Execution",
+            "description": "Enforce non-root offline containers with @sha256 digest pinning and forbid docker.sock exposure."
+          }
+        }
+      ],
+      "nodes": [
+        "ops-11x-ecosystem-control-plane",
+        "ops-11x-core",
+        "ops-11x-offline-labs"
+      ],
+      "relationships": [
+        "rel-cp-governs-core",
+        "rel-cp-governs-labs",
+        "rel-labs-verify-products"
+      ]
+    },
+    "ops-license-isolation-01": {
+      "enabled": true,
+      "description": "Maintain strict legal and code isolation between MIT repos, GPL-3.0-only HostGrid/hostgrid-lab, and GPL-2.0-only mygit/mygit-lab; cross-license integration occurs strictly through public CLI, HTTP, Docker, or documentation contracts.",
+      "requirements": [
+        {
+          "requirement-url": "https://calm.finos.org/release/1.2/meta/control-requirement.json",
+          "config": {
+            "control-id": "OPS-LICENSE-ISOLATION-01",
+            "name": "Strict MIT / GPL-2.0 / GPL-3.0 Boundary Isolation",
+            "description": "Prevent copyleft/permissive source-code mixing across repositories while preserving interoperable contracts."
+          }
+        }
+      ],
+      "nodes": [
+        "ops-11x-ecosystem-control-plane",
+        "ops-11x-core",
+        "hostgrid-platform",
+        "mcp-infra-connectors",
+        "mygit-cli"
+      ],
+      "relationships": [
+        "rel-cp-governs-core",
+        "rel-cp-governs-hostgrid",
+        "rel-cp-governs-mcps",
+        "rel-cp-governs-mygit"
+      ]
+    },
+    "ops-git-gate-01": {
+      "enabled": true,
+      "description": "Enforce read-only CI (contents: read, persist-credentials: false) and QA-GIT-GATE-01 local-commit certification across all 13 repos; no autonomous push, deploy, or write-back.",
+      "requirements": [
+        {
+          "requirement-url": "https://calm.finos.org/release/1.2/meta/control-requirement.json",
+          "config": {
+            "control-id": "QA-GIT-GATE-01",
+            "name": "Read-Only Governance CI & Manual Release Authority",
+            "description": "Require human approval for every remote push, registry publish, and live infrastructure mutation."
+          }
+        }
+      ],
+      "nodes": [
+        "ops-11x-ecosystem-control-plane",
+        "ops-11x-core",
+        "hostgrid-platform",
+        "mcp-infra-connectors",
+        "mygit-cli"
+      ],
+      "relationships": [
+        "rel-cp-governs-core",
+        "rel-cp-governs-hostgrid",
+        "rel-cp-governs-mcps",
+        "rel-cp-governs-mygit"
+      ]
+    },
+    "ops-zero-cleartext-secrets-01": {
+      "enabled": true,
+      "description": "Zero cleartext credentials, personal host paths (SEC-06), or invisible Unicode characters (SEC-17) across documentation, specs, JSON manifests, and docs-11x proposals.",
+      "requirements": [
+        {
+          "requirement-url": "https://calm.finos.org/release/1.2/meta/control-requirement.json",
+          "config": {
+            "control-id": "SEC-06-SEC-17",
+            "name": "Zero Cleartext Secrets, Host Paths & Bidi Controls",
+            "description": "Verify secret-free docs, zero /home|/Users path leaks, and strict JSON duplicate-key rejection (QA-JSON-DUP-01)."
+          }
+        }
+      ],
+      "nodes": [
+        "ops-11x-ecosystem-control-plane",
+        "ops-11x-website",
+        "docs-11x-portal-inbox"
+      ],
+      "relationships": [
+        "rel-cp-syncs-website",
+        "rel-cp-proposes-docs"
+      ]
+    },
+    "ops-zero-exposure-01": {
+      "enabled": true,
+      "description": "Zero runtime network ports, zero production credentials, and zero live-infrastructure connectivity inside control-plane or offline lab execution.",
+      "requirements": [
+        {
+          "requirement-url": "https://calm.finos.org/release/1.2/meta/control-requirement.json",
+          "config": {
+            "control-id": "OPS-ZERO-EXPOSURE-01",
+            "name": "Zero Network & Runtime Attack Surface",
+            "description": "Isolate control-plane governance and offline labs on Docker network_mode: none with read-only mounts."
+          }
+        }
+      ],
+      "nodes": [
+        "ops-11x-ecosystem-control-plane",
+        "ops-11x-offline-labs",
+        "ops-11x-website"
+      ],
+      "relationships": [
+        "rel-cp-governs-labs",
+        "rel-labs-verify-products",
+        "rel-cp-syncs-website"
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "scenario_id": "03-degraded-living-roadmap-and-changelog-violation",
+  "mode": "degraded",
+  "reference_date": "2026-12-23",
+  "clock_phase": "t_active",
+  "expected_exit": 1,
+  "required_rules": ["GRADUATED_MILESTONE_IN_LIVING_ROADMAP", "MISSING_UNRELEASED_CHANGELOG"],
+  "forbidden_rules": [],
+  "runtime_assertions": {
+    "forbid_silent_skip": true,
+    "zero_footprint_sha256": true
+  },
+  "security_invariants": ["living_roadmap_forbids_completed_waves", "changelog_requires_unreleased"]
+}

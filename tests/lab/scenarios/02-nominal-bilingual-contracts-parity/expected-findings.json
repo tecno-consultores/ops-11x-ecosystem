@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "scenario_id": "02-nominal-bilingual-contracts-parity",
+  "mode": "nominal",
+  "reference_date": "2026-12-23",
+  "clock_phase": "t_active",
+  "expected_exit": 0,
+  "required_rules": ["BILINGUAL_8_PAIRS_OK", "TOKEN_BUDGETS_OK"],
+  "forbidden_rules": ["MISSING_BILINGUAL_PAIR", "GRADUATED_MILESTONE_IN_LIVING_ROADMAP", "MISSING_UNRELEASED_CHANGELOG"],
+  "runtime_assertions": {
+    "forbid_silent_skip": true,
+    "zero_footprint_sha256": true
+  },
+  "security_invariants": ["agents_md_lte_8192", "llms_txt_lte_4096", "calm_architecture_enabled"]
+}
