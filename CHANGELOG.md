@@ -9,6 +9,14 @@ All notable suite-level wave closures, cross-repo contract freezes, and governan
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-24
+
+### Added
+- **Wave 3 — Simplified Hybrid Delivery Stack & End-to-End AI-Agent Deployment (`SPEC-OPS-ECOSYSTEM-WAVE3`, `REQ-ECO-007..012`):**
+  - Promoted `docs/specs/ecosystem/wave3-simplified-hybrid-delivery-and-agent-ops.spec.md` and codified the acyclic Wave 3 execution graph across `midocker` (`0.2.0-1`), `mcp-proxmox-rest` (`v2.2.0`, `29` tools, ADR-0009) + `mcp-proxmox-lab` (`v1.1.0`, `7/7` PASS), `ops-11x` (`v2.0.0`, `9` MCP tools, `verify-deploy`, GitHub Actions CD, standalone GitLab CI, cloud-only OpenTofu, `contracts/v2.0.0-freeze.json`, ADR-0002) + `ops-11x-lab` (`v1.1.0`, `7/7` PASS) + Launchpad mirrors `ops-11x-{target,runner}-host` (`2.0.0-1`), and `myapt` (`v0.1.0`, Launchpad PPA `ppa:sinfallas/stuff` parity).
+  - Documented zero-overlap ownership & MIT/GPL-2.0/GPL-3.0 isolation matrix (`REQ-ECO-008`), explicit deprecation registry for `precicd` (`inicio -i instalar`) and `cicd` (`deploy`/`rundeploy`) (`REQ-ECO-009`), AI-agent deployment toolchain checklist (`mygit`, `gh`, `glab`, `tofu`, active MCPs, `QA-GIT-GATE-01`, Safe Mode v2) (`REQ-ECO-010`), and native APT DEB822 Day-0 bootstrap replacing `software-properties-common` (`REQ-ECO-011`).
+  - Dropped consolidated EN/ES `SEC-06` documentation proposal into `docs-11x/propuestas/2026-12-24-ops-11x-wave3-simplified-stack.md` while stopping strictly at certified local Git commits (`QA-GIT-GATE-01`).
+
 ## [1.0.0] - 2026-12-23
 
 ### Added

@@ -139,6 +139,7 @@ def test_contracts_catalog_and_sec_unicode_and_path_hygiene() -> None:
         *REPO_ROOT.glob("*.md"),
         *REPO_ROOT.glob("*.json"),
         *(REPO_ROOT / "architecture").glob("*.json"),
+        *(REPO_ROOT / "docs" / "specs" / "ecosystem").glob("*.md"),
         REPO_ROOT / "llms.txt",
     ):
         raw = doc_path.read_text(encoding="utf-8")
@@ -148,6 +149,59 @@ def test_contracts_catalog_and_sec_unicode_and_path_hygiene() -> None:
         assert not _HOST_PATH_RE.search(raw), (
             f"SEC-06 local host path leaked in {doc_path.name}"
         )
+
+
+def test_wave3_ecosystem_governance_contracts() -> None:
+    """Verify REQ-ECO-007..REQ-ECO-012 Wave 3 contracts, deprecations, DEB822 & AI toolchain."""
+    assert not (REPO_ROOT / "specs").exists(), (
+        "Temporary specs/ intake folder must be removed after promotion"
+    )
+    wave3_spec = (
+        REPO_ROOT
+        / "docs"
+        / "specs"
+        / "ecosystem"
+        / "wave3-simplified-hybrid-delivery-and-agent-ops.spec.md"
+    )
+    assert wave3_spec.is_file(), (
+        "Wave 3 EARS spec must be promoted to docs/specs/ecosystem/"
+    )
+    spec_text = wave3_spec.read_text(encoding="utf-8")
+    for req_id in (
+        "REQ-ECO-007",
+        "REQ-ECO-008",
+        "REQ-ECO-009",
+        "REQ-ECO-010",
+        "REQ-ECO-011",
+        "REQ-ECO-012",
+    ):
+        assert req_id in spec_text, f"Missing {req_id} in promoted Wave 3 spec"
+
+    # REQ-ECO-007 & REQ-ECO-009: Wave 3 order + legacy deprecation in ROADMAP & CONTRACTS
+    for doc in ("ROADMAP.md", "ROADMAP.es.md", "CONTRACTS.md", "CONTRACTS.es.md"):
+        txt = (REPO_ROOT / doc).read_text(encoding="utf-8")
+        for marker in ("midocker", "myapt", "precicd", "cicd", "2.2.0", "2.0.0"):
+            assert marker in txt, f"Missing Wave 3 marker {marker!r} in {doc}"
+
+    # REQ-ECO-008: Ownership & v2.0.0 freeze ledger in CONTRACTS.{md,es.md}
+    for doc in ("CONTRACTS.md", "CONTRACTS.es.md"):
+        txt = (REPO_ROOT / doc).read_text(encoding="utf-8")
+        assert "v2.0.0-freeze.json" in txt
+        assert "proxmox_provision_guest" in txt
+
+    # REQ-ECO-010: AI-agent toolchain readiness checklist in AGENTS.md
+    agents_txt = (REPO_ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    for tool in ("mygit", "`gh`", "`glab`", "`tofu`", "QA-GIT-GATE-01", "Safe Mode v2"):
+        assert tool in agents_txt, f"Missing agent readiness item {tool!r} in AGENTS.md"
+
+    # REQ-ECO-011: Native DEB822 bootstrap (pinned fingerprint, zero add-apt-repository install)
+    for doc in ("README.md", "README.es.md"):
+        txt = (REPO_ROOT / doc).read_text(encoding="utf-8")
+        assert "6CBDF4AC1D98F36A67068B77AF4A89A7FBBEBFF2" in txt
+        assert "sinfallas-stuff.sources" in txt
+        assert "apt-get install -y myapt" in txt
+        assert "apt-get install -y software-properties-common" not in txt
+        assert "add-apt-repository ppa:" not in txt
 
 
 def test_canonical_gitignore_and_docker_qa_compose_hygiene() -> None:

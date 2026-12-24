@@ -1,39 +1,35 @@
 # ops-11x-ecosystem (AI Agent Reference)
 
-> Global Control Plane for the 13-repository Ops-11X Sovereign Infrastructure & Tooling Family (`11` `tecno-consultores/*` repos + `2` governed `sinfallas/*` `mygit` peers, `tier: enterprise`). Coordinates wave order, frozen cross-repo contracts, MIT/GPL license isolation, EARS specs, and suite release history. Zero product code lives here.
+> Global Control Plane for the Ops-11X Sovereign Infrastructure & Tooling Family (`tier: enterprise`, Wave 3 Simplified Hybrid Delivery Stack). Coordinates acyclic wave order, frozen cross-repo contracts, MIT/GPL-2.0/GPL-3.0 isolation, EARS specs, deprecation registry, and suite history. Zero product code lives here.
 
 ## Authoritative Control-Plane Files (Read First)
-- `ROADMAP.md` (`ROADMAP.es.md`) — Active/planned ecosystem waves (Pattern A living roadmap; graduated waves live in `CHANGELOG.md`).
-- `CONTRACTS.md` (`CONTRACTS.es.md`) — Frozen cross-repo contracts (`QA↔Ops`, `Proxmox→HostGrid Federation v1`, `HostGrid→SARIF`, `*-lab` Dual-UX, distribution channel matrix, and MIT/GPL-3.0/GPL-2.0 isolation).
-- `CHANGELOG.md` (`CHANGELOG.es.md`) — Suite-level wave milestones and release history (keeps `## [Unreleased]` permanently).
-- `docs/specs/ecosystem/*.spec.md` — Cross-repo SDD/EARS specifications (`REQ-NNN`).
-- `AGENTS.md` — Mandatory 4-step multi-repo operating protocol, pre-release anti-regression checklist, and vetoes.
+- `ROADMAP.md` (`ROADMAP.es.md`) — Active waves (Wave 3 `v2.0.0` acyclic graph + Wave 2 `v1.1.0`) and legacy deprecation registry (`precicd`/`cicd`).
+- `CONTRACTS.md` (`CONTRACTS.es.md`) — Frozen contracts (`v1.0.0`/`v1.1.0`/`v2.0.0`, Proxmox curated provisioning, Federation v1, HostGrid SARIF 2.1.0, `*-lab` Dual-UX), zero-overlap ownership & MIT/GPL-3.0/GPL-2.0 isolation, DEB822 PPA bootstrap (`6CBDF4AC1D98F36A67068B77AF4A89A7FBBEBFF2`).
+- `CHANGELOG.md` (`CHANGELOG.es.md`) — Suite milestones (`## [Unreleased]` permanent Guard `G1`).
+- `docs/specs/ecosystem/*.spec.md` — Cross-repo EARS specs (`SPEC-OPS-ECOSYSTEM-WAVE2`, `SPEC-OPS-ECOSYSTEM-WAVE3`).
+- `AGENTS.md` — AI-agent toolchain readiness (`mygit`, `gh`, `glab`, cloud-only `tofu`, active MCPs) and operating vetoes.
 
-## 13-Repository Topology
-1. `tecno-consultores/ops-11x-ecosystem` (`MIT`) — Control Plane (this repo)
-2. `tecno-consultores/ops-11x` (`MIT`, `v1.1.2`) — Sovereign IaC/CD engine, CLI (`PyPI`), MCP (`8` tools, `npmjs`), `base-ops-11x` (`Docker Hub`), Launchpad `.deb` payloads (`1.1.0-1`)
-3. `tecno-consultores/HostGrid` (`GPL-3.0-only`, `v0.3.2`) — Day-2 Linux fleet control plane (Go `1.27` agent/relay, PG17 HA, `10` MCP tools, GitHub Release + `Docker Hub` multi-arch)
-4. `tecno-consultores/mcp-proxmox-rest` (`MIT`, `v1.2.1`) — Proxmox VE MCP (`28` tools, `npmjs` + MCP Registry)
-5. `tecno-consultores/mcp-mikrotik-rest` (`MIT`, `v2.0.1`) — MikroTik RouterOS v7 MCP (`29` tools, `npmjs` + MCP Registry)
-6. `tecno-consultores/mcp-nginx-proxy-manager` (`MIT`, `v1.0.0`) — Nginx Proxy Manager MCP (`39` tools, `npmjs` + MCP Registry)
-7. `sinfallas/mygit` (`GPL-2.0-only`, `v2.5.2`) — Governed GitOps/tooling peer CLI (`PyPI`, GitHub Release, Launchpad PPA `2.5.2-1`)
-8. `tecno-consultores/ops-11x-lab` (`MIT`, `v1.0.0`) — Ground-Truth Lab (`6/6` scenarios)
-9. `tecno-consultores/hostgrid-lab` (`GPL-3.0-only`, `v1.0.0`) — Ground-Truth Lab (`7/7` scenarios)
-10. `tecno-consultores/mcp-proxmox-lab` (`MIT`, `v1.0.0`) — Ground-Truth Lab (`6/6` scenarios)
-11. `tecno-consultores/mcp-mikrotik-lab` (`MIT`, `v1.0.0`) — Ground-Truth Lab (`7/7` scenarios)
-12. `sinfallas/mygit-lab` (`GPL-2.0-only`, `v1.0.0`) — Ground-Truth Lab (`6/6` scenarios)
-13. `tecno-consultores/ops-11x-website` (`MIT`, `v1.1.0`) — Product & Observatory portal (`https://ops-11x.tecnoconsultores.net/`)
-- Unified Technical Docs (`QA-11X` + `Ops-11X`): `tecno-consultores/docs-11x` (`https://docs-11x.tecnoconsultores.net/llms.txt`; single-writer inbox `propuestas/`).
+## Wave 3 Stack Topology
+1. `tecno-consultores/ops-11x-ecosystem` (`MIT`, `v1.1.0`) — Control Plane (this repo)
+2. `tecno-consultores/ops-11x` (`MIT`, `v2.0.0`) — Cloud-only AWS/Azure OpenTofu, zero Ansible/Semaphore, GitLab CI (`standalone`/`include`) + GitHub Actions CD, `verify-deploy`, MCP (`9` tools), `base-ops-11x:2.0.0` (`13` bins), Launchpad `.deb` `ops-11x-{target,runner}-host` (`2.0.0-1`, 1-LXC LAN Runner Hub)
+3. `sinfallas/myapt` (`MIT`, `v0.1.0`) — Native DEB822 APT CLI on `ppa:sinfallas/stuff` (`0` `software-properties-common`)
+4. `midocker` (`GPL-2.0-only`, `0.2.0-1`) — Hardened Docker metapackage on `ppa:sinfallas/stuff` (`debhelper-compat 13`, decoupled from `precicd`)
+5. `tecno-consultores/mcp-proxmox-rest` (`MIT`, `v2.2.0`) — Proxmox VE MCP (`29` tools incl. `proxmox_provision_guest`, ADR-0009, `PVEAPIToken`, Safe Mode v2 + `PlanStore`)
+6. `tecno-consultores/HostGrid` (`GPL-3.0-only`, `v0.3.2`) — Day-2 Linux patching/CVE/drift (`10` MCP tools)
+7. `tecno-consultores/mcp-mikrotik-rest` (`MIT`, `v2.0.1`, `29` tools) & `tecno-consultores/mcp-nginx-proxy-manager` (`MIT`, `v1.0.0`, `39` tools)
+8. `sinfallas/mygit` (`GPL-2.0-only`, `v2.5.2`) — AI-safe GitOps CLI (`PyPI` + Launchpad `2.5.2-1`)
+9. Ground-Truth Labs (`34/34` PASS offline): `ops-11x-lab` (`v1.1.0`, `7/7`), `mcp-proxmox-lab` (`v1.1.0`, `7/7`), `hostgrid-lab` (`7/7`), `mcp-mikrotik-lab` (`7/7`), `mygit-lab` (`6/6`)
+10. `tecno-consultores/ops-11x-website` (`MIT`, `v1.1.0`) & `tecno-consultores/docs-11x` (`https://docs-11x.tecnoconsultores.net/llms.txt`; single-writer inbox `propuestas/`).
 
-## Offline Validation Command (Rule Zero Docker)
+## Offline Validation (Rule Zero Docker)
 ```bash
 make qa-all
 ```
-- Runs `qa-lint` (`ruff` + `mypy --strict`), `qa-unit` (`pytest tests/test_control_plane.unit.py`), and `qa-lab` (`tests/lab/run-lab.py --json`, `4/4` scenarios, zero-footprint SHA-256) strictly offline inside pinned `sinfallas/base-python-uv:3.15@sha256:...`.
+- Runs `qa-lint` (`ruff` + `mypy --strict`), `qa-unit` (`pytest`), and `qa-lab` (`4/4` scenarios, Zero-Footprint SHA-256) offline in pinned `sinfallas/base-python-uv:3.15@sha256:...`.
 
 ## Non-Negotiable Vetoes
 - `OPS-RULE-ZERO` (`QA_MAX_CONCURRENT_CONTAINERS=1`, `--network none`, zero `/var/run/docker.sock`).
-- `OPS-DEPLOY-GATE-01` (zero autonomous live infra mutation).
-- `OPS-ZERO-CLEARTEXT-SECRETS-01` (`SEC-06` zero secrets/snippets).
-- `QA-GIT-GATE-01` (local `git commit` only; NEVER auto-`git push` or auto-publish; preserve `## [Unreleased]` in `CHANGELOG.{md,es.md}`).
-- Strict MIT / GPL-3.0-only / GPL-2.0-only code isolation (`0` shared runtime libraries; frozen JSON/SARIF/CLI contracts only).
+- `OPS-DEPLOY-GATE-01` & Safe Mode v2 (zero autonomous live infra mutation).
+- `OPS-ZERO-CLEARTEXT-SECRETS-01` (`SEC-06` zero secrets/host paths).
+- `QA-GIT-GATE-01` (local `git commit` only; NEVER auto-`git push` or auto-publish).
+- Zero cross-license runtime code imports (`MIT` ↔ `GPL-3.0-only` ↔ `GPL-2.0-only`); `precicd`/`cicd` deprecated.

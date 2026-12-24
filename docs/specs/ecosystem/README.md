@@ -15,4 +15,5 @@
 
 | Spec ID | File | Scope (Repos) | Wave | Status |
 | :--- | :--- | :--- | :---: | :---: |
-| `SPEC-OPS-ECOSYSTEM-WAVE2` | [`wave2-control-plane-and-release-parity.spec.md`](wave2-control-plane-and-release-parity.spec.md) | All `13` Ops-11X family repos (`ops-11x-ecosystem`, `6` products, `5+1` labs, `ops-11x-website`) | Wave 2 (`v1.1.0`) | 🚧 ACTIVE (`1/4` Steps Complete) |
+| `SPEC-OPS-ECOSYSTEM-WAVE2` | [`wave2-control-plane-and-release-parity.spec.md`](wave2-control-plane-and-release-parity.spec.md) | All Ops-11X family repos (`ops-11x-ecosystem`, products, labs, `ops-11x-website`) | Wave 2 (`v1.1.0`) | 🚧 ACTIVE (`1/4` Steps Complete) |
+| `SPEC-OPS-ECOSYSTEM-WAVE3` | [`wave3-simplified-hybrid-delivery-and-agent-ops.spec.md`](wave3-simplified-hybrid-delivery-and-agent-ops.spec.md) | `midocker`, `mcp-proxmox-rest` (`v2.2.0`), `ops-11x` (`v2.0.0`), `myapt` (`v0.1.0`), Launchpad mirrors, `ops-11x-ecosystem`, `docs-11x` inbox | Wave 3 (`v2.0.0`) | 🚧 ACTIVE (`5/6` Steps Certified Locally) |

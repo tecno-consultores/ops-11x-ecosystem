@@ -9,6 +9,14 @@ Todos los cierres de olas a nivel de familia, congelaciones de contratos multi-r
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-24
+
+### Añadido
+- **Ola 3 — Stack Híbrido Simplificado y Despliegue E2E por Agentes IA (`SPEC-OPS-ECOSYSTEM-WAVE3`, `REQ-ECO-007..012`):**
+  - Promovida `docs/specs/ecosystem/wave3-simplified-hybrid-delivery-and-agent-ops.spec.md` y codificado el grafo acíclico de ejecución Ola 3 en `midocker` (`0.2.0-1`), `mcp-proxmox-rest` (`v2.2.0`, `29` tools, ADR-0009) + `mcp-proxmox-lab` (`v1.1.0`, `7/7` PASS), `ops-11x` (`v2.0.0`, `9` tools MCP, `verify-deploy`, GitHub Actions CD, GitLab CI standalone, OpenTofu solo nube, `contracts/v2.0.0-freeze.json`, ADR-0002) + `ops-11x-lab` (`v1.1.0`, `7/7` PASS) + espejos Launchpad `ops-11x-{target,runner}-host` (`2.0.0-1`) y paridad `myapt` (`v0.1.0`, PPA `ppa:sinfallas/stuff`).
+  - Documentados la matriz de propiedad sin solapamientos y aislamiento MIT/GPL-2.0/GPL-3.0 (`REQ-ECO-008`), registro explícito de deprecación para `precicd` (`inicio -i instalar`) y `cicd` (`deploy`/`rundeploy`) (`REQ-ECO-009`), checklist de toolchain para agentes IA (`mygit`, `gh`, `glab`, `tofu`, MCPs activos, `QA-GIT-GATE-01`, Safe Mode v2) (`REQ-ECO-010`) y bootstrap APT DEB822 nativo en reemplazo de `software-properties-common` (`REQ-ECO-011`).
+  - Depositada la propuesta consolidada EN/ES `SEC-06` en `docs-11x/propuestas/2026-12-24-ops-11x-wave3-simplified-stack.md` deteniéndose estrictamente en commits locales certificados (`QA-GIT-GATE-01`).
+
 ## [1.0.0] - 2026-12-23
 
 ### Añadido

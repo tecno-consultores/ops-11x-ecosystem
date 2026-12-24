@@ -4,7 +4,7 @@
     {
       "qa-11x": {
         "standard": "QA-11X v3.24",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "project": "ops-11x-ecosystem",
         "tier": "enterprise",
         "owner": "Tecno Consultores"
@@ -13,7 +13,7 @@
   ],
   "unique-id": "ops-11x-ecosystem-architecture",
   "name": "Ops-11X Sovereign Infrastructure & Tooling Family Control Plane (FINOS CALM)",
-  "description": "Declarative acyclic architecture for the 13-repository Ops-11X Sovereign Infrastructure & Tooling Family governed by tecno-consultores/ops-11x-ecosystem with strict MIT/GPL-2.0/GPL-3.0 license boundaries, Rule Zero ephemeral Docker verification, and read-only governance.",
+  "description": "Declarative acyclic architecture for the Ops-11X Sovereign Infrastructure & Tooling Family (Wave 3 Simplified Hybrid Delivery Stack) governed by tecno-consultores/ops-11x-ecosystem with strict MIT/GPL-2.0/GPL-3.0 license boundaries, native DEB822 Launchpad packaging (myapt, midocker, ops-11x-{target,runner}-host), Rule Zero ephemeral Docker verification, and read-only governance.",
   "nodes": [
     {
       "unique-id": "ops-11x-ecosystem-control-plane",
@@ -24,8 +24,8 @@
     {
       "unique-id": "ops-11x-core",
       "node-type": "service",
-      "name": "ops-11x (Core Infrastructure Orchestrator & MCP Engine — MIT)",
-      "description": "Sovereign DevSecOps orchestrator (@sinfallas/mcp-ops-11x, PyPI ops-11x, Debian/Ubuntu .deb, base-ops-11x Docker image) providing read-only infrastructure auditing, SARIF 2.1.0 hardening, and manual deploy-gate blueprints."
+      "name": "ops-11x (Core Infrastructure Orchestrator & MCP Engine — MIT v2.0.0)",
+      "description": "Sovereign DevSecOps orchestrator (@sinfallas/mcp-ops-11x 9 tools incl. verify_live_deployment, PyPI ops-11x, Launchpad ops-11x-{target,runner}-host 2.0.0-1, slim 13-tool base-ops-11x:2.0.0 with zero Ansible) providing cloud-only AWS/Azure OpenTofu, GitHub Actions & standalone GitLab CI blueprints, SARIF 2.1.0 hardening, SSH deploy-gate, and verify-deploy."
     },
     {
       "unique-id": "hostgrid-platform",
@@ -36,14 +36,14 @@
     {
       "unique-id": "mcp-infra-connectors",
       "node-type": "service",
-      "name": "Standalone Infrastructure MCP Servers (MIT)",
-      "description": "Independent MIT npmjs + Official MCP Registry connectors: mcp-proxmox-rest, mcp-mikrotik-rest, and mcp-nginx-proxy-manager, each with 6-manifest SemVer parity and default read-only safe posture."
+      "name": "Standalone Infrastructure MCP Servers & Day-0 APT CLI (MIT)",
+      "description": "Independent MIT npmjs + Official MCP Registry connectors (mcp-proxmox-rest v2.2.0 29 tools with curated Ubuntu 26.04 provisioning, mcp-mikrotik-rest v2.0.1, mcp-nginx-proxy-manager v1.0.0) plus MIT Day-0/1 DEB822 CLI myapt (v0.1.0 on ppa:sinfallas/stuff)."
     },
     {
       "unique-id": "mygit-cli",
       "node-type": "service",
-      "name": "mygit (AI-Ready Safe Git CLI & PPA — GPL-2.0-only)",
-      "description": "Isolated GPL-2.0-only Python CLI and Launchpad PPA (.deb) enforcing QA-GIT-GATE-01, MYGIT_READ_ONLY=1, and structured JSON Git introspection with zero code mixing into MIT repositories."
+      "name": "mygit & midocker (GPL-2.0-only Launchpad PPA Peers)",
+      "description": "Isolated GPL-2.0-only tooling on ppa:sinfallas/stuff: mygit CLI (v2.5.2, QA-GIT-GATE-01, MYGIT_READ_ONLY=1) and midocker metapackage (0.2.0-1, debhelper-compat 13, decoupled from precicd) with zero code mixing into MIT repositories."
     },
     {
       "unique-id": "ops-11x-offline-labs",
