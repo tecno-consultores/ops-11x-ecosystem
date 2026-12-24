@@ -37,7 +37,7 @@
       "unique-id": "mcp-infra-connectors",
       "node-type": "service",
       "name": "Standalone Infrastructure MCP Servers & Day-0 APT CLI (MIT)",
-      "description": "Independent MIT npmjs + Official MCP Registry connectors (mcp-proxmox-rest v2.2.0 29 tools with curated Ubuntu 26.04 provisioning, mcp-mikrotik-rest v2.0.1, mcp-nginx-proxy-manager v1.0.0) plus MIT Day-0/1 DEB822 CLI myapt (v0.1.0 on ppa:sinfallas/stuff)."
+      "description": "Independent MIT npmjs + Official MCP Registry connectors (mcp-proxmox-rest v2.2.0 29 tools with curated Ubuntu 26.04 provisioning, mcp-mikrotik-rest v2.1.0, mcp-nginx-proxy-manager v1.1.0) plus MIT Day-0/1 DEB822 CLI myapt (v0.1.0 on ppa:sinfallas/stuff)."
     },
     {
       "unique-id": "mygit-cli",

@@ -60,8 +60,8 @@ Leyenda de estado: `🟡 Planificado` · `✅ Congelado` (esquema/contrato verif
 | **`midocker`** | — | — | — | — | `midocker` (`0.2.0-1`, `noble`/`resolute`) |
 | **`HostGrid`** | — | — *(`hostgrid-mcp` embebido)* | `sinfallas/hostgrid-{server,web,relay}:0.3.2` (`amd64`/`arm64`) | `v0.3.2` (`17` artefactos: binarios, `.deb`/`.rpm`, SBOM) | — |
 | **`mcp-proxmox-rest`** | — | `@sinfallas/mcp-proxmox-rest` (`2.2.0`) | — *(`npmjs`-only)* | `v2.2.0` | — |
-| **`mcp-mikrotik-rest`** | — | `@sinfallas/mcp-mikrotik-rest` (`2.0.1`) | — *(`npmjs`-only)* | `v2.0.1` | — |
-| **`mcp-nginx-proxy-manager`** | — | `@sinfallas/mcp-nginx-proxy-manager` (`1.0.0`) | — *(`npmjs`-only)* | `v1.0.0` | — |
+| **`mcp-mikrotik-rest`** | — | `@sinfallas/mcp-mikrotik-rest` (`2.1.0`) | — *(`npmjs`-only)* | `v2.1.0` | — |
+| **`mcp-nginx-proxy-manager`** | — | `@sinfallas/mcp-nginx-proxy-manager` (`1.1.0`) | — *(`npmjs`-only)* | `v1.1.0` | — |
 | **`mygit`** | `mygit-cli` (`2.5.2`) | — | — | `v2.5.2` | `mygit` (`2.5.2-1`, `noble`/`resolute`) |
 
 ---

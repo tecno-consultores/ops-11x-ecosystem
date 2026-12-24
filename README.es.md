@@ -25,8 +25,8 @@
 | **Rol Docker `.deb`** | `midocker` (Launchpad PPA) | `GPL-2.0-only` | `0.2.0-1` | Launchpad PPA (`ppa:sinfallas/stuff`, `debhelper-compat (= 13)`, desacoplado de `precicd`) |
 | **Plano Día 2** | [`tecno-consultores/HostGrid`](https://github.com/tecno-consultores/HostGrid) | `GPL-3.0-only` | `v0.3.2` | GitHub Releases (binarios Go estáticos, `.deb`/`.rpm`, SBOM CycloneDX), Docker Hub multi-arch (`sinfallas/hostgrid-{server,web,relay}`) |
 | **MCP Hipervisor** | [`tecno-consultores/mcp-proxmox-rest`](https://github.com/tecno-consultores/mcp-proxmox-rest) | `MIT` | `v2.2.0` | npmjs (`@sinfallas/mcp-proxmox-rest`, `29` tools incl. `proxmox_provision_guest`) + MCP Registry |
-| **MCP Red** | [`tecno-consultores/mcp-mikrotik-rest`](https://github.com/tecno-consultores/mcp-mikrotik-rest) | `MIT` | `v2.0.1` | npmjs (`@sinfallas/mcp-mikrotik-rest`, `29` tools) + MCP Registry |
-| **MCP Proxy Borde** | [`tecno-consultores/mcp-nginx-proxy-manager`](https://github.com/tecno-consultores/mcp-nginx-proxy-manager) | `MIT` | `v1.0.0` | npmjs (`@sinfallas/mcp-nginx-proxy-manager`, `39` tools) + MCP Registry |
+| **MCP Red** | [`tecno-consultores/mcp-mikrotik-rest`](https://github.com/tecno-consultores/mcp-mikrotik-rest) | `MIT` | `v2.1.0` | npmjs (`@sinfallas/mcp-mikrotik-rest`, `29` tools) + MCP Registry |
+| **MCP Proxy Borde** | [`tecno-consultores/mcp-nginx-proxy-manager`](https://github.com/tecno-consultores/mcp-nginx-proxy-manager) | `MIT` | `v1.1.0` | npmjs (`@sinfallas/mcp-nginx-proxy-manager`, `39` tools) + MCP Registry |
 | **Peer GitOps** | [`sinfallas/mygit`](https://github.com/sinfallas/mygit) | `GPL-2.0-only` | `v2.5.2` | PyPI (`mygit-cli`), GitHub Releases, Launchpad PPA (`ppa:sinfallas/stuff`, `2.5.2-1`) |
 | **Lab Ground-Truth** | [`tecno-consultores/ops-11x-lab`](https://github.com/tecno-consultores/ops-11x-lab) | `MIT` | `v1.1.0` | Clon Git local + Docker Regla Cero (`7/7` escenarios) |
 | **Lab Ground-Truth** | [`tecno-consultores/hostgrid-lab`](https://github.com/tecno-consultores/hostgrid-lab) | `GPL-3.0-only` | `v1.0.0` | Clon Git local + Docker Regla Cero (`7/7` escenarios) |

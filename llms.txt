@@ -16,7 +16,7 @@
 4. `midocker` (`GPL-2.0-only`, `0.2.0-1`) — Hardened Docker metapackage on `ppa:sinfallas/stuff` (`debhelper-compat 13`, decoupled from `precicd`)
 5. `tecno-consultores/mcp-proxmox-rest` (`MIT`, `v2.2.0`) — Proxmox VE MCP (`29` tools incl. `proxmox_provision_guest`, ADR-0009, `PVEAPIToken`, Safe Mode v2 + `PlanStore`)
 6. `tecno-consultores/HostGrid` (`GPL-3.0-only`, `v0.3.2`) — Day-2 Linux patching/CVE/drift (`10` MCP tools)
-7. `tecno-consultores/mcp-mikrotik-rest` (`MIT`, `v2.0.1`, `29` tools) & `tecno-consultores/mcp-nginx-proxy-manager` (`MIT`, `v1.0.0`, `39` tools)
+7. `tecno-consultores/mcp-mikrotik-rest` (`MIT`, `v2.1.0`, `29` tools) & `tecno-consultores/mcp-nginx-proxy-manager` (`MIT`, `v1.1.0`, `39` tools)
 8. `sinfallas/mygit` (`GPL-2.0-only`, `v2.5.2`) — AI-safe GitOps CLI (`PyPI` + Launchpad `2.5.2-1`)
 9. Ground-Truth Labs (`34/34` PASS offline): `ops-11x-lab` (`v1.1.0`, `7/7`), `mcp-proxmox-lab` (`v1.1.0`, `7/7`), `hostgrid-lab` (`7/7`), `mcp-mikrotik-lab` (`7/7`), `mygit-lab` (`6/6`)
 10. `tecno-consultores/ops-11x-website` (`MIT`, `v1.1.0`) & `tecno-consultores/docs-11x` (`https://docs-11x.tecnoconsultores.net/llms.txt`; single-writer inbox `propuestas/`).

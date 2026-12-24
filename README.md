@@ -25,8 +25,8 @@
 | **Docker Role `.deb`** | `midocker` (Launchpad PPA) | `GPL-2.0-only` | `0.2.0-1` | Launchpad PPA (`ppa:sinfallas/stuff`, `debhelper-compat (= 13)`, decoupled from `precicd`) |
 | **Day-2 Fleet CP** | [`tecno-consultores/HostGrid`](https://github.com/tecno-consultores/HostGrid) | `GPL-3.0-only` | `v0.3.2` | GitHub Releases (static Go binaries, `.deb`/`.rpm`, CycloneDX SBOM), Docker Hub multi-arch (`sinfallas/hostgrid-{server,web,relay}`) |
 | **Hypervisor MCP** | [`tecno-consultores/mcp-proxmox-rest`](https://github.com/tecno-consultores/mcp-proxmox-rest) | `MIT` | `v2.2.0` | npmjs (`@sinfallas/mcp-proxmox-rest`, `29` tools incl. `proxmox_provision_guest`) + MCP Registry |
-| **Network MCP** | [`tecno-consultores/mcp-mikrotik-rest`](https://github.com/tecno-consultores/mcp-mikrotik-rest) | `MIT` | `v2.0.1` | npmjs (`@sinfallas/mcp-mikrotik-rest`, `29` tools) + MCP Registry |
-| **Edge Proxy MCP** | [`tecno-consultores/mcp-nginx-proxy-manager`](https://github.com/tecno-consultores/mcp-nginx-proxy-manager) | `MIT` | `v1.0.0` | npmjs (`@sinfallas/mcp-nginx-proxy-manager`, `39` tools) + MCP Registry |
+| **Network MCP** | [`tecno-consultores/mcp-mikrotik-rest`](https://github.com/tecno-consultores/mcp-mikrotik-rest) | `MIT` | `v2.1.0` | npmjs (`@sinfallas/mcp-mikrotik-rest`, `29` tools) + MCP Registry |
+| **Edge Proxy MCP** | [`tecno-consultores/mcp-nginx-proxy-manager`](https://github.com/tecno-consultores/mcp-nginx-proxy-manager) | `MIT` | `v1.1.0` | npmjs (`@sinfallas/mcp-nginx-proxy-manager`, `39` tools) + MCP Registry |
 | **GitOps Peer** | [`sinfallas/mygit`](https://github.com/sinfallas/mygit) | `GPL-2.0-only` | `v2.5.2` | PyPI (`mygit-cli`), GitHub Releases, Launchpad PPA (`ppa:sinfallas/stuff`, `2.5.2-1`) |
 | **Ground-Truth Lab** | [`tecno-consultores/ops-11x-lab`](https://github.com/tecno-consultores/ops-11x-lab) | `MIT` | `v1.1.0` | Local Git clone + Rule Zero Docker (`7/7` scenarios) |
 | **Ground-Truth Lab** | [`tecno-consultores/hostgrid-lab`](https://github.com/tecno-consultores/hostgrid-lab) | `GPL-3.0-only` | `v1.0.0` | Local Git clone + Rule Zero Docker (`7/7` scenarios) |
