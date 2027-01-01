@@ -3,8 +3,8 @@
   "metadata": [
     {
       "qa-11x": {
-        "standard": "QA-11X v3.30",
-        "version": "2.1.0",
+        "standard": "QA-11X v3.32",
+        "version": "2.1.1",
         "project": "ops-11x-ecosystem",
         "tier": "enterprise",
         "owner": "Tecno Consultores"
@@ -18,32 +18,32 @@
     {
       "unique-id": "ops-11x-ecosystem-control-plane",
       "node-type": "system",
-      "name": "ops-11x-ecosystem (Global Governance Control Plane — MIT v2.1.0)",
+      "name": "ops-11x-ecosystem (Global Governance Control Plane — MIT v2.1.1)",
       "description": "Zero-runtime governance repository hosting the acyclic wave roadmap, frozen cross-repo contracts, G1-G5 + LIC-ISO pre-release guard (scripts/pre_release_guard.py), Chained Offline Federation E2E suite (tests/test_federation_e2e.unit.py), EARS specs, suite changelog, FINOS CALM architecture, and offline QA-LAB-11X-STD verification."
     },
     {
       "unique-id": "ops-11x-core",
       "node-type": "service",
       "name": "ops-11x (Core Infrastructure Orchestrator & MCP Engine — MIT v2.1.2)",
-      "description": "Sovereign DevSecOps orchestrator (@sinfallas/mcp-ops-11x 9 tools incl. verify_live_deployment, PyPI ops-11x, Launchpad ops-11x-{target,runner}-host 2.1.2-1, slim 13-tool base-ops-11x:2.0.0 with zero Ansible) providing cloud-only AWS/Azure OpenTofu, GitHub Actions & standalone GitLab CI blueprints, SARIF 2.1.0 hardening, SSH deploy-gate, and verify-deploy."
+      "description": "Sovereign DevSecOps orchestrator (@sinfallas/mcp-ops-11x 9 tools incl. verify_live_deployment, PyPI ops-11x, Launchpad ops-11x-{target,runner}-host 2.1.2-1, multi-arch base-ops-11x:2.1.1 with 13 tools and zero Ansible) providing cloud-only AWS/Azure OpenTofu, GitHub Actions & standalone GitLab CI blueprints, SARIF 2.1.0 hardening, SSH deploy-gate, and verify-deploy."
     },
     {
       "unique-id": "hostgrid-platform",
       "node-type": "service",
       "name": "HostGrid (Multi-Host Sovereign Operations Platform — GPL-3.0-only v0.3.3)",
-      "description": "Isolated GPL-3.0-only platform (server, web, relay, CLI, agent) communicating exclusively via public CLI/HTTP/Docker/SARIF 2.1.0 contracts with zero code mixing into MIT repositories."
+      "description": "Isolated GPL-3.0-only platform (server, web, relay, CLI, agent; Docker Hub multi-arch + Launchpad PPA hostgrid-{agent,relay} 0.3.3-1) communicating exclusively via public CLI/HTTP/Docker/SARIF 2.1.0 contracts with zero code mixing into MIT repositories."
     },
     {
       "unique-id": "mcp-infra-connectors",
       "node-type": "service",
       "name": "Standalone Infrastructure MCP Servers & Day-0 APT CLI (MIT)",
-      "description": "Independent MIT npmjs + Official MCP Registry connectors (mcp-proxmox-rest v3.1.0 29 tools incl. PDM 1.0 GA, mcp-mikrotik-rest v3.1.0 30 tools, mcp-nginx-proxy-manager v1.3.0 40 tools, mcp-dockerhub-rest v1.3.0 37 tools incl. OCI v1.1 SBOM diff & opt-in multi-registry) plus MIT Day-0/1 DEB822 CLI myapt (v0.2.2 on ppa:sinfallas/stuff)."
+      "description": "Independent MIT npmjs + Official MCP Registry connectors (mcp-proxmox-rest v3.1.0 29 tools incl. PDM 1.0 GA, mcp-mikrotik-rest v3.1.1 30 tools incl. RouterOS v7 singletons & strict on-link, mcp-nginx-proxy-manager v1.3.0 40 tools, mcp-dockerhub-rest v1.3.0 37 tools incl. OCI v1.1 SBOM diff & opt-in multi-registry) plus MIT Day-0/1 DEB822 CLI myapt (v0.2.2 on ppa:sinfallas/stuff)."
     },
     {
       "unique-id": "mygit-cli",
       "node-type": "service",
       "name": "mygit & midocker (GPL-2.0-only Launchpad PPA Peers)",
-      "description": "Isolated GPL-2.0-only tooling on ppa:sinfallas/stuff: mygit CLI (v2.5.3, QA-GIT-GATE-01, MYGIT_READ_ONLY=1) and midocker metapackage (0.2.0-1, debhelper-compat 13, decoupled from precicd) with zero code mixing into MIT repositories."
+      "description": "Isolated GPL-2.0-only tooling on ppa:sinfallas/stuff: mygit CLI (v2.6.1, PyPI + GH Releases + Launchpad 2.6.1-1, QA-GIT-GATE-01, MYGIT_READ_ONLY=1) and midocker metapackage (0.2.2-1, debhelper-compat 13, daemon.json log rotation, human UID>=1000 docker group) with zero code mixing into MIT repositories."
     },
     {
       "unique-id": "ops-11x-offline-labs",
@@ -123,7 +123,7 @@
     },
     {
       "unique-id": "rel-cp-governs-labs",
-      "description": "Control plane enforces QA-LAB-11X-STD schema, zero-footprint SHA-256 verification, and forbid_silent_skip across all 5 offline labs.",
+      "description": "Control plane enforces QA-LAB-11X-STD schema, zero-footprint SHA-256 verification, and forbid_silent_skip across all 8 offline labs.",
       "relationship-type": {
         "connects": {
           "source": {
@@ -232,7 +232,7 @@
     },
     "ops-git-gate-01": {
       "enabled": true,
-      "description": "Enforce read-only CI (contents: read, persist-credentials: false) and QA-GIT-GATE-01 local-commit certification across all 13 repos; no autonomous push, deploy, or write-back.",
+      "description": "Enforce read-only CI (contents: read, persist-credentials: false) and QA-GIT-GATE-01 local-commit certification across all 17 repos; no autonomous push, deploy, or write-back.",
       "requirements": [
         {
           "requirement-url": "https://calm.finos.org/release/1.2/meta/control-requirement.json",

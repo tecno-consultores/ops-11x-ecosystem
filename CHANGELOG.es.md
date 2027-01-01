@@ -9,6 +9,17 @@ Todos los cierres de olas a nivel de familia, congelaciones de contratos multi-r
 
 ## [Unreleased]
 
+## [2.1.1] - 2027-01-01
+
+### Cambiado
+- **Paridad del Plano de Control y Alineación QA-11X v3.32 (`v2.1.1`):**
+  - Sincronizados los documentos autoritativos del plano de control (`README.{md,es.md}`, `CONTRACTS.{md,es.md}`, `ROADMAP.{md,es.md}`, `llms.txt` y `architecture/ops-11x-ecosystem.calm.json`) con todas las versiones publicadas en vivo en GitHub Releases, npmjs, Official MCP Registry, PyPI, Docker Hub y Launchpad PPA (`ppa:sinfallas/stuff`):
+    - **`mcp-mikrotik-rest v3.1.1`** (singletons curados RouterOS v7.13–7.25+, allowlist booleano estricto `on-link`, diagnóstico headless de elicitation y `approval_mode` en `doctor`, `REQ-321..REQ-323`) + **`mcp-mikrotik-lab v1.2.1`** (`12/12` BATS, `9/9` Node, `7/7` escenarios Ground-Truth offline PASS).
+    - **`mygit v2.6.1`** (`PyPI mygit-cli 2.6.1`, Launchpad `mygit 2.6.1-1`, nuevos GitHub Releases `v2.6.0` y `v2.6.1`, `mygit-lab v1.1.0` `6/6` PASS).
+    - **`midocker 0.2.2-1`** en Launchpad PPA (rotación de logs `daemon.json` `0.2.1-1` y provisión segura de usuarios humanos `/home/*` UID `>= 1000` al grupo `docker` `0.2.2-1`).
+    - **`ops-11x v2.1.2`** con imagen multi-arquitectura en Docker Hub **`sinfallas/base-ops-11x:2.1.1`** y **`HostGrid v0.3.3`** con paquetes Launchpad PPA **`hostgrid-{agent,relay} 0.3.3-1`**.
+  - Actualizada la arquitectura `architecture/ops-11x-ecosystem.calm.json` a `QA-11X v3.32` (`v2.1.1`) y depositadas propuestas actualizadas Single-Writer en `docs-11x/propuestas/` y `ops-11x-website/propuestas/`.
+
 ## [2.1.0] - 2027-01-01
 
 ### Añadido

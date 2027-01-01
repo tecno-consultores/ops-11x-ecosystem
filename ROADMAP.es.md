@@ -5,8 +5,8 @@
 
 > 🌐 **Idioma:** [🇺🇸 English (Canonical)](ROADMAP.md) · **Español (Espejo 1:1)**
 
-**Alcance:** Cola global acíclica de coordinación para la familia Ops-11X de Infraestructura Soberana y Tooling (`Wave 0–3` y `Wave 4.1–4.2` — endurecimiento consensuado Ola 0, Stack Híbrido Simplificado `v2.0.0` / `v2.1.2`, `8/8` laboratorios Ground-Truth con `84/84` escenarios PASS offline, guardia determinista anti-regresión pre-release `G1–G5` + `LIC-ISO`, E2E encadenado offline de federación, `mcp-proxmox-rest v3.1.0` PDM 1.0 GA + `mcp-proxmox-lab v1.4.0`, `mcp-dockerhub-rest v1.3.0` OCI v1.1 SBOM/Multi-Registry + `mcp-dockerhub-lab v1.2.0`, `mcp-mikrotik-rest v3.1.0`, `mcp-nginx-proxy-manager v1.3.0`, `ops-11x-lab v1.2.1` y `myapt v0.2.2` — graduados a [CHANGELOG.es.md](CHANGELOG.es.md)).  
-**Ola Activa:** `Wave 4` (`Hito 4 / v2.1.0` — Adopción de APIs GA Upstream y Cola de Mantenimiento del Ecosistema, `67%`)  
+**Alcance:** Cola global acíclica de coordinación para la familia Ops-11X de Infraestructura Soberana y Tooling (`Wave 0–3` y `Wave 4.1–4.2` — endurecimiento consensuado Ola 0, Stack Híbrido Simplificado `v2.0.0` / `v2.1.2`, `8/8` laboratorios Ground-Truth con `84/84` escenarios PASS offline, guardia determinista anti-regresión pre-release `G1–G5` + `LIC-ISO`, E2E encadenado offline de federación, `mcp-proxmox-rest v3.1.0` PDM 1.0 GA + `mcp-proxmox-lab v1.4.0`, `mcp-dockerhub-rest v1.3.0` OCI v1.1 SBOM/Multi-Registry + `mcp-dockerhub-lab v1.2.0`, `mcp-mikrotik-rest v3.1.1` + `mcp-mikrotik-lab v1.2.1`, `mcp-nginx-proxy-manager v1.3.0`, `mygit v2.6.1`, `midocker 0.2.2-1`, `ops-11x-lab v1.2.1` y `myapt v0.2.2` — graduados a [CHANGELOG.es.md](CHANGELOG.es.md)).  
+**Ola Activa:** `Wave 4` (`Hito 4 / v2.1.1` — Adopción de APIs GA Upstream y Cola de Mantenimiento del Ecosistema, `67%`)  
 **Siguiente Paso en Cola:** Completar el Paso `4.3` (dar seguimiento a esquemas OpenAPI `NPM v2.18+`/`v3` GA y refinamientos REST `RouterOS 7.22+`) y mantener en verde `G1–G5` + E2E de federación en futuras entregas.  
 **Registro de Contratos:** [CONTRACTS.es.md](CONTRACTS.es.md) · **Historial Global:** [CHANGELOG.es.md](CHANGELOG.es.md) · **Specs Multi-Repo:** [docs/specs/ecosystem/README.es.md](docs/specs/ecosystem/README.es.md)
 
@@ -20,9 +20,9 @@
 
 | Dimensión | Estado Actual |
 | :--- | :--- |
-| **Línea Base Graduada (`v2.1.0`)** | Todos los hitos `Wave 0–3` y `Wave 4.1–4.2` publicados y certificados en `17` repositorios activos (`ops-11x v2.1.2`, `myapt v0.2.2`, `HostGrid v0.3.3`, `mcp-proxmox-rest v3.1.0`, `mcp-mikrotik-rest v3.1.0`, `mcp-nginx-proxy-manager v1.3.0`, `mcp-dockerhub-rest v1.3.0`, `mygit v2.5.3`, `midocker 0.2.0-1`, `8/8` laboratorios Ground-Truth con `84/84` PASS offline, `scripts/pre_release_guard.py` y `tests/test_federation_e2e.unit.py`). |
-| **Ola Activa** | `Wave 4` (`Hito 4 / v2.1.0`) — Pasos `4.1` (PDM 1.0 GA) y `4.2` (comparación SBOM OCI v1.1 + multi-registry opt-in) completados y publicados; Paso `4.3` esperando `NPM v2.18+`/`v3` GA y `RouterOS 7.22+` (`67%`). |
-| **Invariantes Congelados de Ola 3 y 2** | `midocker 0.2.0-1`, bootstrap nativo DEB822 de `myapt` (`0` `software-properties-common`), `mcp-proxmox-rest` (`2.2.0` → `v3.1.0`), `ops-11x` (`2.0.0` → `v2.1.2`), guardia pre-release `G1–G5` y `0` acoplamiento de runtime entre licencias (`MIT` ↔ `GPL-3.0-only` ↔ `GPL-2.0-only`). |
+| **Línea Base Graduada (`v2.1.1`)** | Todos los hitos `Wave 0–3` y `Wave 4.1–4.2` publicados y certificados en `17` repositorios activos (`ops-11x v2.1.2` + `base-ops-11x:2.1.1`, `myapt v0.2.2`, `HostGrid v0.3.3`, `mcp-proxmox-rest v3.1.0`, `mcp-mikrotik-rest v3.1.1` + `mcp-mikrotik-lab v1.2.1`, `mcp-nginx-proxy-manager v1.3.0`, `mcp-dockerhub-rest v1.3.0`, `mygit v2.6.1`, `midocker 0.2.2-1`, `8/8` laboratorios Ground-Truth con `84/84` PASS offline, `scripts/pre_release_guard.py` y `tests/test_federation_e2e.unit.py`). |
+| **Ola Activa** | `Wave 4` (`Hito 4 / v2.1.1`) — Pasos `4.1` (PDM 1.0 GA) y `4.2` (comparación SBOM OCI v1.1 + multi-registry opt-in) completados y publicados; Paso `4.3` esperando `NPM v2.18+`/`v3` GA y `RouterOS 7.22+` (`67%`). |
+| **Invariantes Congelados de Ola 3 y 2** | `midocker 0.2.2-1`, bootstrap nativo DEB822 de `myapt` (`0` `software-properties-common`), `mcp-proxmox-rest` (`2.2.0` → `v3.1.0`), `ops-11x` (`2.0.0` → `v2.1.2`), guardia pre-release `G1–G5` y `0` acoplamiento de runtime entre licencias (`MIT` ↔ `GPL-3.0-only` ↔ `GPL-2.0-only`). |
 
 ---
 
@@ -30,11 +30,11 @@
 
 | Hito | Nombre de la Ola | Prioridad y Dependencias Multi-Repo | Estado | Progreso |
 | :--- | :--- | :--- | :---: | :---: |
-| **Hito 4** | Wave 4 (`v2.1.0`) — Integraciones GA Upstream y Endurecimiento Continuo del Ecosistema | P2 · Depende de Wave 2 y Wave 3 (`v2.0.0`, graduadas) y de APIs GA upstream | 🚧 En Progreso | 67% |
+| **Hito 4** | Wave 4 (`v2.1.1`) — Integraciones GA Upstream y Endurecimiento Continuo del Ecosistema | P2 · Depende de Wave 2 y Wave 3 (`v2.0.0`, graduadas) y de APIs GA upstream | 🚧 En Progreso | 67% |
 
 ---
 
-## 🚧 Hito 4: Wave 4 (`v2.1.0`) — Adopción GA Upstream y Cola de Mantenimiento
+## 🚧 Hito 4: Wave 4 (`v2.1.1`) — Adopción GA Upstream y Cola de Mantenimiento
 
 **Prioridad:** P2 | **Dependencias:** Wave 2 y Wave 3 (`v2.0.0`, graduadas).  
 **Criterios Verificables de Salida:** Toda capacidad condicionada a upstream ingresa mediante especificación EARS (`REQ-NNN`) aprobada, cumple `scripts/pre_release_guard.py` (`G1–G5` + `LIC-ISO`), preserva paridad offline en los `8/8` laboratorios Ground-Truth y mantiene el control humano `QA-GIT-GATE-01`.

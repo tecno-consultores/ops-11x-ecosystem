@@ -9,6 +9,17 @@ All notable suite-level wave closures, cross-repo contract freezes, and governan
 
 ## [Unreleased]
 
+## [2.1.1] - 2027-01-01
+
+### Changed
+- **Control-Plane Parity & QA-11X v3.32 Alignment (`v2.1.1`):**
+  - Synchronized ecosystem control-plane manifests (`README.{md,es.md}`, `CONTRACTS.{md,es.md}`, `ROADMAP.{md,es.md}`, `llms.txt`, and `architecture/ops-11x-ecosystem.calm.json`) with all live published versions across GitHub Releases, npmjs, Official MCP Registry, PyPI, Docker Hub, and Launchpad PPA (`ppa:sinfallas/stuff`):
+    - **`mcp-mikrotik-rest v3.1.1`** (RouterOS v7.13–7.25+ curated singletons, strict-boolean `on-link` allowlist, headless elicitation & `doctor` `approval_mode` diagnostics, `REQ-321..REQ-323`) + **`mcp-mikrotik-lab v1.2.1`** (`12/12` BATS, `9/9` Node, `7/7` offline Ground-Truth PASS).
+    - **`mygit v2.6.1`** (`PyPI mygit-cli 2.6.1`, Launchpad `mygit 2.6.1-1`, newly published GitHub Releases `v2.6.0` & `v2.6.1`, `mygit-lab v1.1.0` `6/6` PASS).
+    - **`midocker 0.2.2-1`** on Launchpad PPA (`daemon.json` log rotation `0.2.1-1` + `/home/*` human UID `>= 1000` docker group provisioning `0.2.2-1`).
+    - **`ops-11x v2.1.2`** multi-arch Docker Hub image **`sinfallas/base-ops-11x:2.1.1`** and **`HostGrid v0.3.3`** Launchpad PPA packages **`hostgrid-{agent,relay} 0.3.3-1`**.
+  - Upgraded `architecture/ops-11x-ecosystem.calm.json` metadata to `QA-11X v3.32` (`v2.1.1`) and refreshed Single-Writer proposals in `docs-11x/propuestas/` and `ops-11x-website/propuestas/`.
+
 ## [2.1.0] - 2027-01-01
 
 ### Added
