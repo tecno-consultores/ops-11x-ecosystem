@@ -9,6 +9,17 @@ Todos los cierres de olas a nivel de familia, congelaciones de contratos multi-r
 
 ## [Unreleased]
 
+## [2.1.0] - 2027-01-01
+
+### Añadido
+- **Wave 4.1 — Federación Solo Lectura Proxmox Datacenter Manager (PDM) 1.0 GA (`mcp-proxmox-rest v3.1.0` + `mcp-proxmox-lab v1.4.0`):**
+  - Promoción de PDM desde vista preliminar experimental a GA (`SPEC-V310-PDM-GA-FEDERATION`, `REQ-124..REQ-126`): colector dedicado `pdmCollector.ts`, autenticación nativa `PDMAPIToken` sobre TLS 1.3 (`8443`), correlación `/api2/json/{remotes,resources,ceph,sdn}`, agregación del peor estado Ceph, guía RBAC Auditor ante HTTP `403` y rechazo fail-closed de `allow_writes: true` — publicado en vivo en npmjs + Official MCP Registry (`244/244` pruebas, `99.00%` líneas, `80.68%` MSI Stryker en `pdmCollector.ts`).
+  - Ampliado `mcp-proxmox-lab` a `v1.4.0` con el escenario `08-pdm-1-ga-federation` (`8/8` escenarios offline PASS + `3/3` `lab-selftest` + `4/4` `live-e2e-selftest`).
+- **Wave 4.2 — Comparación SBOM/Attestations OCI v1.1 y Multi-Registry Opt-In (`mcp-dockerhub-rest v1.3.0` + `mcp-dockerhub-lab v1.2.0`):**
+  - Entregada `SPEC-V130-SBOM-DIFF-AND-OCI-OPTIN` (`REQ-031..REQ-033`): herramienta solo lectura #37 `hub_diff_sbom_attestations` en `sre-ro` (`20/29/36/37` por perfil, CLI `tag sbom-diff`, comparación CycloneDX/SPDX/DSSE `<= 2 MiB`, OCI 1.1 Referrers + embebidos + fallback `sha256-<hex>`) y `DOCKERHUB_OCI_EXTRA_REGISTRIES` estrictamente opt-in (`GHCR`, `Zot`, `Harbor`, vacío por defecto) con validación anti-SSRF del realm `WWW-Authenticate: Bearer` — publicado en vivo en npmjs + Official MCP Registry (`87/87` pruebas, `99.71%` líneas, `84.44%` MSI Stryker en `29` módulos).
+  - Ampliado `mcp-dockerhub-lab` a `v1.2.0` con el escenario `07-sbom-diff-and-optin-oci-v11` (`7/7` escenarios offline PASS, `23/23` BATS, `4/4` pruebas Node).
+- **Paridad del Ecosistema y Laboratorios:** Publicado `@sinfallas/mcp-nginx-proxy-manager@1.3.0` en vivo en npmjs + Official MCP Registry, lanzado `ops-11x-lab v1.2.1` (`8/8` BATS, `8/8` Ground-Truth PASS), elevando la línea base a **`8/8` laboratorios Ground-Truth (`84/84` escenarios offline PASS)**, actualizados FINOS CALM (`8/8/5`) y `llms.txt`, y depositadas propuestas Wave 4 Single-Writer en `docs-11x/propuestas/` y `ops-11x-website/propuestas/`.
+
 ## [2.0.0] - 2026-12-31
 
 ### Añadido

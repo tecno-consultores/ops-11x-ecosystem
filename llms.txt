@@ -1,6 +1,6 @@
 # ops-11x-ecosystem (AI Agent Reference)
 
-> Global Control Plane for the Ops-11X Sovereign Infrastructure & Tooling Family (`tier: enterprise`, `v2.0.0`, Wave 0–3 graduated). Coordinates acyclic wave order, frozen cross-repo contracts, MIT/GPL-2.0/GPL-3.0 isolation, `G1-G5` pre-release parity guard, Chained Offline Federation E2E, EARS specs, deprecation registry, and suite history. Zero product code lives here.
+> Global Control Plane for the Ops-11X Sovereign Infrastructure & Tooling Family (`tier: enterprise`, `v2.1.0`, Wave 0–3 + Wave 4.1–4.2 graduated). Coordinates acyclic wave order, frozen cross-repo contracts, MIT/GPL-2.0/GPL-3.0 isolation, `G1-G5` pre-release parity guard, Chained Offline Federation E2E, EARS specs, deprecation registry, and suite history. Zero product code lives here.
 
 ## Authoritative Control-Plane Files (Read First)
 - `ROADMAP.md` (`ROADMAP.es.md`) — Active Wave 4 upstream-GA queue and legacy deprecation registry (`precicd`/`cicd`).
@@ -9,16 +9,16 @@
 - `scripts/pre_release_guard.py` — Deterministic offline `G1-G5` + `LIC-ISO` & chained federation verifier.
 - `AGENTS.md` — AI-agent toolchain readiness (`mygit`, `gh`, `glab`, cloud-only `tofu`, active MCPs) and operating vetoes.
 
-## Ecosystem Topology (`v2.0.0`, 17 Live Repos)
-1. `tecno-consultores/ops-11x-ecosystem` (`MIT`, `v2.0.0`) — Control Plane (this repo)
+## Ecosystem Topology (`v2.1.0`, 17 Live Repos)
+1. `tecno-consultores/ops-11x-ecosystem` (`MIT`, `v2.1.0`) — Control Plane (this repo)
 2. `tecno-consultores/ops-11x` (`MIT`, `v2.1.2`) — Cloud-only AWS/Azure OpenTofu, GitLab CI + GitHub Actions CD, `verify-deploy`, MCP (`9` tools), `base-ops-11x:2.0.0`, Launchpad `.deb` `ops-11x-{target,runner}-host` (`2.1.2-1`)
 3. `tecno-consultores/myapt` (`MIT`, `v0.2.2`) — Native DEB822 APT CLI on `ppa:sinfallas/stuff` (`0.2.2-1`, `0` `software-properties-common`)
 4. `midocker` (`GPL-2.0-only`, `0.2.0-1`) — Hardened Docker metapackage on `ppa:sinfallas/stuff` (`debhelper-compat 13`)
-5. `tecno-consultores/mcp-proxmox-rest` (`MIT`, `v3.0.2`, `29` tools, `REQ-109` strict owner)
+5. `tecno-consultores/mcp-proxmox-rest` (`MIT`, `v3.1.0`, `29` tools, PDM 1.0 GA federation, `REQ-109` strict owner)
 6. `tecno-consultores/HostGrid` (`GPL-3.0-only`, `v0.3.3`) — Day-2 Linux patching/CVE/drift (`10` MCP tools)
-7. `tecno-consultores/mcp-mikrotik-rest` (`MIT`, `v3.1.0`, `30` tools, `mikrotik_plan_maintenance_waves`, mTLS, JWKS), `tecno-consultores/mcp-nginx-proxy-manager` (`MIT`, `v1.3.0`, `40` tools, `npm_batch_fleet_audit`, JWKS), `tecno-consultores/mcp-dockerhub-rest` (`MIT`, `v1.2.1`, `32` tools)
+7. `tecno-consultores/mcp-mikrotik-rest` (`MIT`, `v3.1.0`, `30` tools, `mikrotik_plan_maintenance_waves`, mTLS, JWKS), `tecno-consultores/mcp-nginx-proxy-manager` (`MIT`, `v1.3.0`, `40` tools, `npm_batch_fleet_audit`, JWKS), `tecno-consultores/mcp-dockerhub-rest` (`MIT`, `v1.3.0`, `37` tools, `hub_diff_sbom_attestations`, opt-in OCI v1.1)
 8. `sinfallas/mygit` (`GPL-2.0-only`, `v2.5.3`) — AI-safe GitOps CLI (`PyPI` + Launchpad `2.5.3-1`)
-9. Ground-Truth Labs (`8/8` labs, `82/82` PASS offline): `ops-11x-lab` (`v1.2.0`, `8/8`), `myapt-lab` (`v0.2.2`, `35/35`), `hostgrid-lab` (`v1.1.0`, `7/7`), `mcp-proxmox-lab` (`v1.1.0`, `7/7`), `mcp-mikrotik-lab` (`v1.2.0`, `7/7`), `mcp-nginx-proxy-manager-lab` (`v1.0.0`, `6/6`), `mcp-dockerhub-lab` (`v1.1.0`, `6/6`), `mygit-lab` (`v1.1.0`, `6/6`)
+9. Ground-Truth Labs (`8/8` labs, `84/84` PASS offline): `ops-11x-lab` (`v1.2.1`, `8/8`), `myapt-lab` (`v0.2.2`, `35/35`), `hostgrid-lab` (`v1.1.0`, `7/7`), `mcp-proxmox-lab` (`v1.4.0`, `8/8`), `mcp-mikrotik-lab` (`v1.2.0`, `7/7`), `mcp-nginx-proxy-manager-lab` (`v1.0.0`, `6/6`), `mcp-dockerhub-lab` (`v1.2.0`, `7/7`), `mygit-lab` (`v1.1.0`, `6/6`)
 10. `tecno-consultores/ops-11x-website` & `tecno-consultores/docs-11x` (single-writer inbox `propuestas/`).
 
 ## Offline Validation (Rule Zero Docker)

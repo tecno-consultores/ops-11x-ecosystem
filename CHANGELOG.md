@@ -9,6 +9,17 @@ All notable suite-level wave closures, cross-repo contract freezes, and governan
 
 ## [Unreleased]
 
+## [2.1.0] - 2027-01-01
+
+### Added
+- **Wave 4.1 — Proxmox Datacenter Manager (PDM) 1.0 GA Read-Only Federation (`mcp-proxmox-rest v3.1.0` + `mcp-proxmox-lab v1.4.0`):**
+  - Promoted PDM from experimental preview to GA (`SPEC-V310-PDM-GA-FEDERATION`, `REQ-124..REQ-126`): dedicated `pdmCollector.ts`, native `PDMAPIToken` auth over TLS 1.3 (`8443`), `/api2/json/{remotes,resources,ceph,sdn}` correlation, worst-case Ceph aggregation, HTTP `403` RBAC Auditor guidance, and fail-closed `allow_writes: true` rejection — published live on npmjs + Official MCP Registry (`244/244` tests, `99.00%` lines, `80.68%` Stryker MSI on `pdmCollector.ts`).
+  - Expanded `mcp-proxmox-lab` to `v1.4.0` with Scenario `08-pdm-1-ga-federation` (`8/8` offline scenarios PASS + `3/3` `lab-selftest` + `4/4` `live-e2e-selftest`).
+- **Wave 4.2 — OCI v1.1 SBOM/Attestation Diffing & Strictly Opt-In Multi-Registry (`mcp-dockerhub-rest v1.3.0` + `mcp-dockerhub-lab v1.2.0`):**
+  - Delivered `SPEC-V130-SBOM-DIFF-AND-OCI-OPTIN` (`REQ-031..REQ-033`): read-only `sre-ro` tool #37 `hub_diff_sbom_attestations` (`20/29/36/37` across profiles, CLI `tag sbom-diff`, CycloneDX/SPDX/DSSE diff `<= 2 MiB`, OCI 1.1 Referrers + inline + `sha256-<hex>` tag fallback) and opt-in `DOCKERHUB_OCI_EXTRA_REGISTRIES` (`GHCR`, `Zot`, `Harbor`, default empty) with SSRF-safe `WWW-Authenticate: Bearer` realm validation — published live on npmjs + Official MCP Registry (`87/87` tests, `99.71%` lines, `84.44%` Stryker MSI across `29` modules).
+  - Expanded `mcp-dockerhub-lab` to `v1.2.0` with Scenario `07-sbom-diff-and-optin-oci-v11` (`7/7` offline scenarios PASS, `23/23` BATS, `4/4` Node harness tests).
+- **Ecosystem Parity & Lab Sync:** Published `@sinfallas/mcp-nginx-proxy-manager@1.3.0` live on npmjs + Official MCP Registry, released `ops-11x-lab v1.2.1` (`8/8` BATS, `8/8` Ground-Truth PASS), raising the ecosystem laboratory baseline to **`8/8` Ground-Truth Labs (`84/84` offline scenarios PASS)**, updated FINOS CALM (`8/8/5`) and `llms.txt`, and dropped Wave 4 Single-Writer proposals into `docs-11x/propuestas/` and `ops-11x-website/propuestas/`.
+
 ## [2.0.0] - 2026-12-31
 
 ### Added
