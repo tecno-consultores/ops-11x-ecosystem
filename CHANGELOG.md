@@ -9,6 +9,17 @@ All notable suite-level wave closures, cross-repo contract freezes, and governan
 
 ## [Unreleased]
 
+## [2.2.0] - 2027-01-01
+
+### Added
+- **Proxmox On-Demand Guest Blueprints, Provisioning Manifests & Pre-Delete Tombstones (`mcp-proxmox-rest v3.2.0` + `mcp-proxmox-lab v1.5.0`):**
+  - Synchronized control-plane manifests (`README.{md,es.md}`, `CONTRACTS.{md,es.md}`, `ROADMAP.{md,es.md}`, `llms.txt`, and `architecture/ops-11x-ecosystem.calm.json`) with **`@sinfallas/mcp-proxmox-rest v3.2.0`** (`MIT`, tag `v3.2.0` @ `714af2e`, `main` @ `a7b0a43`, `ADR-0010`, `SPEC-V320-GUEST-BLUEPRINTS-AND-PREDELETE-TOMBSTONES`, `REQ-127..REQ-135`, built atop `v3.1.0` PDM 1.0 GA) published live on GitHub Releases, npmjs (`@sinfallas/mcp-proxmox-rest@3.2.0`), and Official MCP Registry (`io.github.tecno-consultores/mcp-proxmox-rest@3.2.0`):
+    - Expanded MCP catalog from `29` → **`30` tools** (`24` non-mutation RO/plan/export/docs + `6` opt-in Safe Mode v2 mutations; preserving zero guest `DELETE` endpoints per ADR-0009 + ADR-0010).
+    - Froze tool #30 **`proxmox_export_guest_blueprint`** (profiles `full` `30`, `sre-ro` `16`, `secops-audit` `13`, `vmware-migration` `14`; PVE-only; dual RBAC `proxmox:read` in-memory and `proxmox:audit`/`proxmox:mutate` for `write_file: true`) emitting canonical `proxmox_guest_manifest` `v1.0` (`0600` + `.sha256` `O_EXCL` confined in `PROXMOX_MANIFEST_DIR`) with PVE + native `vzdump` + PBS graph, PBS-agnostic `decommission_gate` (`pbs_verified`, `pve_vzdump`, `allow_stateless`; blocking `protection=1`, protected tags, and `template=1` `TEMPLATE_GUEST`), `SEC-06` redaction, and optional RFC 5737/3849 `sanitize_network: true`.
+    - Recorded opt-in `export_manifest`/`manifest_subdir`/`filename`/`workload_metadata` on **`proxmox_provision_guest`** (`REQ-133`, `dry_run` + `live`) and guest-level `drift_baseline` support on **`proxmox_diff_config`** (`REQ-134`, `PROXMOX_BASELINE_DIR`/`PROXMOX_MANIFEST_DIR`, fail-closed refusal of `sanitized_network: true`).
+    - Verified QA-11X Enterprise certification: `50/50` suites (`256/256` tests, `99.09%` lines / `97.38%` branches / `99.60%` functions, `59/59 >= 95%`), `33/33` Stryker modules `>= 80%` MSI (`mcp-runtime` `87.36%`: `guestBlueprint.ts` `89.55%`, `guestBlueprintSanitizer.ts` `90.86%`), `30/30` TLS 1.3 Compose E2E + `20` BDD, `8/8` BATS, `0` DAST, `3/11` Promptfoo, `5/5` Chaos, `0` Trivy HIGH/CRITICAL, Graphify `3,211` nodes / `9,100` edges, CALM `13/12/3`, and `certify_11x_gate` PASS.
+  - Synchronized **`mcp-proxmox-lab v1.5.0`** (`MIT`, tag & `main` @ `7e53f79`, GitHub Release `v1.5.0`) adding the 9th offline Ground-Truth scenario **`09-guest-blueprints-and-predelete`** (preserving `08-pdm-1-ga-federation`): `9/9` offline scenarios PASS + `3/3` `lab-selftest` + `4/4` `live-e2e-selftest` + CALM `4/3/3` + `certify_11x_gate` PASS, raising the family Ground-Truth Labs baseline from `84/84` → **`85/85` offline scenarios PASS** (`8/8` labs).
+
 ## [2.1.1] - 2027-01-01
 
 ### Changed

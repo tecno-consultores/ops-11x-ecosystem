@@ -9,6 +9,17 @@ Todos los cierres de olas a nivel de familia, congelaciones de contratos multi-r
 
 ## [Unreleased]
 
+## [2.2.0] - 2027-01-01
+
+### Añadido
+- **Guest Blueprints bajo Demanda, Manifiestos de Aprovisionamiento y Pre-Delete Tombstones en Proxmox (`mcp-proxmox-rest v3.2.0` + `mcp-proxmox-lab v1.5.0`):**
+  - Sincronizados los manifiestos del plano de control (`README.{md,es.md}`, `CONTRACTS.{md,es.md}`, `ROADMAP.{md,es.md}`, `llms.txt` y `architecture/ops-11x-ecosystem.calm.json`) con **`@sinfallas/mcp-proxmox-rest v3.2.0`** (`MIT`, tag `v3.2.0` @ `714af2e`, `main` @ `a7b0a43`, `ADR-0010`, `SPEC-V320-GUEST-BLUEPRINTS-AND-PREDELETE-TOMBSTONES`, `REQ-127..REQ-135`, construido sobre `v3.1.0` PDM 1.0 GA) publicado en vivo en GitHub Releases, npmjs (`@sinfallas/mcp-proxmox-rest@3.2.0`) y Official MCP Registry (`io.github.tecno-consultores/mcp-proxmox-rest@3.2.0`):
+    - Ampliado el catálogo MCP de `29` → **`30` herramientas** (`24` no mutantes RO/plan/export/docs + `6` mutaciones opt-in Safe Mode v2; preservando cero endpoints `DELETE` de guests por ADR-0009 + ADR-0010).
+    - Congelada la herramienta #30 **`proxmox_export_guest_blueprint`** (perfiles `full` `30`, `sre-ro` `16`, `secops-audit` `13`, `vmware-migration` `14`; solo PVE; RBAC dual `proxmox:read` en memoria y `proxmox:audit`/`proxmox:mutate` para `write_file: true`) emitiendo manifiestos canónicos `proxmox_guest_manifest` `v1.0` (`0600` + `.sha256` `O_EXCL` confinados en `PROXMOX_MANIFEST_DIR`) con grafo PVE + `vzdump` nativo + PBS, compuerta `decommission_gate` agnóstica a PBS (`pbs_verified`, `pve_vzdump`, `allow_stateless`; bloqueando `protection=1`, tags protegidos y `template=1` `TEMPLATE_GUEST`), redacción `SEC-06` y sanitización opcional RFC 5737/3849 `sanitize_network: true`.
+    - Registrado soporte opt-in `export_manifest`/`manifest_subdir`/`filename`/`workload_metadata` en **`proxmox_provision_guest`** (`REQ-133`, `dry_run` + `live`) y deriva por guest `drift_baseline` en **`proxmox_diff_config`** (`REQ-134`, `PROXMOX_BASELINE_DIR`/`PROXMOX_MANIFEST_DIR`, rechazo fail-closed de `sanitized_network: true`).
+    - Verificada la certificación QA-11X Enterprise: `50/50` suites (`256/256` pruebas, `99.09%` líneas / `97.38%` ramas / `99.60%` funciones, `59/59 >= 95%`), `33/33` módulos Stryker `>= 80%` MSI (`mcp-runtime` `87.36%`: `guestBlueprint.ts` `89.55%`, `guestBlueprintSanitizer.ts` `90.86%`), `30/30` TLS 1.3 Compose E2E + `20` BDD, `8/8` BATS, `0` DAST, `3/11` Promptfoo, `5/5` Chaos, `0` Trivy HIGH/CRITICAL, Graphify `3,211` nodos / `9,100` aristas, CALM `13/12/3` y `certify_11x_gate` PASS.
+  - Sincronizado **`mcp-proxmox-lab v1.5.0`** (`MIT`, tag y `main` @ `7e53f79`, GitHub Release `v1.5.0`) añadiendo el 9.º escenario offline Ground-Truth **`09-guest-blueprints-and-predelete`** (conservando `08-pdm-1-ga-federation`): `9/9` escenarios offline PASS + `3/3` `lab-selftest` + `4/4` `live-e2e-selftest` + CALM `4/3/3` + `certify_11x_gate` PASS, elevando la línea base familiar de laboratorios Ground-Truth de `84/84` → **`85/85` escenarios offline PASS** (`8/8` labs).
+
 ## [2.1.1] - 2027-01-01
 
 ### Cambiado

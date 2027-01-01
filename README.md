@@ -19,12 +19,12 @@
 
 | Role | Repository / Package | License | Current Version | Distribution Channel(s) |
 | :--- | :--- | :---: | :---: | :--- |
-| **Control Plane** | [`tecno-consultores/ops-11x-ecosystem`](https://github.com/tecno-consultores/ops-11x-ecosystem) | `MIT` | `v2.1.1` | Git (`DOCS_ONLY` governance, `G1-G5` guard, Chained Federation E2E) |
+| **Control Plane** | [`tecno-consultores/ops-11x-ecosystem`](https://github.com/tecno-consultores/ops-11x-ecosystem) | `MIT` | `v2.2.0` | Git (`DOCS_ONLY` governance, `G1-G5` guard, Chained Federation E2E) |
 | **Core Engine** | [`tecno-consultores/ops-11x`](https://github.com/tecno-consultores/ops-11x) | `MIT` | `v2.1.2` | PyPI (`ops-11x`), npmjs (`@sinfallas/mcp-ops-11x`, `9` tools) + MCP Registry, Docker Hub multi-arch (`sinfallas/base-ops-11x:2.1.1`, `13` tools, zero Ansible), Launchpad PPA (`ops-11x-{target,runner}-host` `2.1.2-1`) |
 | **Day-0/1 APT CLI** | [`tecno-consultores/myapt`](https://github.com/tecno-consultores/myapt) | `MIT` | `v0.2.2` | GitHub Releases, Launchpad PPA (`ppa:sinfallas/stuff`, `myapt` `0.2.2-1`, native DEB822, zero `software-properties-common`) |
 | **Docker Role `.deb`** | `midocker` (Launchpad PPA) | `GPL-2.0-only` | `0.2.2-1` | Launchpad PPA (`ppa:sinfallas/stuff`, `debhelper-compat (= 13)`, `daemon.json` log rotation, human UID `>= 1000` docker group) |
 | **Day-2 Fleet CP** | [`tecno-consultores/HostGrid`](https://github.com/tecno-consultores/HostGrid) | `GPL-3.0-only` | `v0.3.3` | GitHub Releases (static Go binaries, CycloneDX SBOM), Docker Hub multi-arch (`sinfallas/hostgrid-{server,web,relay}`), Launchpad PPA (`hostgrid-{agent,relay}` `0.3.3-1`) |
-| **Hypervisor MCP** | [`tecno-consultores/mcp-proxmox-rest`](https://github.com/tecno-consultores/mcp-proxmox-rest) | `MIT` | `v3.1.0` | npmjs (`@sinfallas/mcp-proxmox-rest`, `29` tools incl. PDM 1.0 GA federation & `proxmox_provision_guest`) + MCP Registry |
+| **Hypervisor MCP** | [`tecno-consultores/mcp-proxmox-rest`](https://github.com/tecno-consultores/mcp-proxmox-rest) | `MIT` | `v3.2.0` | npmjs (`@sinfallas/mcp-proxmox-rest`, `30` tools incl. PDM 1.0 GA federation, `proxmox_provision_guest` & `proxmox_export_guest_blueprint` ADR-0010) + MCP Registry |
 | **Network MCP** | [`tecno-consultores/mcp-mikrotik-rest`](https://github.com/tecno-consultores/mcp-mikrotik-rest) | `MIT` | `v3.1.1` | npmjs (`@sinfallas/mcp-mikrotik-rest`, `30` tools incl. RouterOS v7 singletons, `on-link` allowlist, elicitation diagnostics & `mikrotik_plan_maintenance_waves`) + MCP Registry |
 | **Edge Proxy MCP** | [`tecno-consultores/mcp-nginx-proxy-manager`](https://github.com/tecno-consultores/mcp-nginx-proxy-manager) | `MIT` | `v1.3.0` | npmjs (`@sinfallas/mcp-nginx-proxy-manager`, `40` tools incl. `npm_batch_fleet_audit`, OIDC JWKS) + MCP Registry |
 | **Registry MCP** | [`tecno-consultores/mcp-dockerhub-rest`](https://github.com/tecno-consultores/mcp-dockerhub-rest) | `MIT` | `v1.3.0` | npmjs (`@sinfallas/mcp-dockerhub-rest`, `37` tools incl. `hub_diff_sbom_attestations` & opt-in OCI v1.1) + MCP Registry |
@@ -32,12 +32,14 @@
 | **Ground-Truth Lab** | [`tecno-consultores/ops-11x-lab`](https://github.com/tecno-consultores/ops-11x-lab) | `MIT` | `v1.2.1` | Local Git clone + Rule Zero Docker (`8/8` scenarios) |
 | **Ground-Truth Lab** | [`tecno-consultores/myapt-lab`](https://github.com/tecno-consultores/myapt-lab) | `MIT` | `v0.2.2` | Local Git clone + Rule Zero Docker (`35/35` scenarios) |
 | **Ground-Truth Lab** | [`tecno-consultores/hostgrid-lab`](https://github.com/tecno-consultores/hostgrid-lab) | `GPL-3.0-only` | `v1.1.0` | Local Git clone + Rule Zero Docker (`7/7` scenarios) |
-| **Ground-Truth Lab** | [`tecno-consultores/mcp-proxmox-lab`](https://github.com/tecno-consultores/mcp-proxmox-lab) | `MIT` | `v1.4.0` | Local Git clone + Rule Zero Docker (`8/8` scenarios + opt-in `live`) |
+| **Ground-Truth Lab** | [`tecno-consultores/mcp-proxmox-lab`](https://github.com/tecno-consultores/mcp-proxmox-lab) | `MIT` | `v1.5.0` | Local Git clone + Rule Zero Docker (`9/9` scenarios + opt-in `live`) |
 | **Ground-Truth Lab** | [`tecno-consultores/mcp-mikrotik-lab`](https://github.com/tecno-consultores/mcp-mikrotik-lab) | `MIT` | `v1.2.1` | Local Git clone + Rule Zero Docker (`7/7` scenarios) |
 | **Ground-Truth Lab** | [`tecno-consultores/mcp-nginx-proxy-manager-lab`](https://github.com/tecno-consultores/mcp-nginx-proxy-manager-lab) | `MIT` | `v1.0.0` | Local Git clone + Rule Zero Docker (`6/6` scenarios) |
 | **Ground-Truth Lab** | [`tecno-consultores/mcp-dockerhub-lab`](https://github.com/tecno-consultores/mcp-dockerhub-lab) | `MIT` | `v1.2.0` | Local Git clone + Rule Zero Docker (`7/7` scenarios) |
 | **Ground-Truth Lab** | [`sinfallas/mygit-lab`](https://github.com/sinfallas/mygit-lab) | `GPL-2.0-only` | `v1.1.0` | Local Git clone + Rule Zero Docker (`6/6` scenarios) |
 | **Public Portal** | [`tecno-consultores/ops-11x-website`](https://github.com/tecno-consultores/ops-11x-website) | `MIT` | `v1.1.0` | Cloudflare Pages (`https://ops-11x.tecnoconsultores.net/`) |
+
+> **Ground-Truth Labs Baseline (`QA-LAB-11X-STD`):** `8/8` independent offline laboratories · **`85/85` offline scenarios PASS** under serialized non-root Rule Zero Docker (`--network none`).
 
 ---
 
