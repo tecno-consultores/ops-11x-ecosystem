@@ -9,6 +9,16 @@ All notable suite-level wave closures, cross-repo contract freezes, and governan
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-31
+
+### Added
+- **Wave 2 & Wave 3 Graduation (`v2.0.0` Ecosystem Release):**
+  - Published **Wave 2 Step `2.1`** — new standalone `QA-LAB-11X-STD` Ground-Truth Laboratory [`tecno-consultores/mcp-nginx-proxy-manager-lab`](https://github.com/tecno-consultores/mcp-nginx-proxy-manager-lab) (`v1.0.0`, `6/6` offline adversarial scenarios), expanding the ecosystem to **`8/8` Ground-Truth Labs (`82/82` offline scenarios PASS)**.
+  - Codified **Wave 2 Step `2.2`** — deterministic Pre-Release Anti-Regression Guard (`scripts/pre_release_guard.py`) enforcing `G1–G5` (`## [Unreleased]`, `pnpm` lock/digest parity, container mount/env wiring, synthetic secret fixture discipline, Launchpad PPA sync) plus `LIC-ISO` cross-license boundary verification.
+  - Certified **Wave 2 Step `2.3`** — Chained Offline Federation E2E suite (`tests/test_federation_e2e.unit.py`) proving `mcp-proxmox-rest` Federation Bundle v1 (`.federation.json` + `.sha256`) → `HostGrid` SARIF 2.1.0 (`SEC-06` redacted) → `ops-11x` consumption with `0` live credentials and `0` cross-license runtime code imports.
+  - Completed **Wave 3 Step `3.6`** and all ecosystem minor/patch releases: `ops-11x v2.1.2` (PyPI, npmjs, MCP Registry, Launchpad `ops-11x-{target,runner}-host 2.1.2-1`), `myapt v0.2.2` + `myapt-lab v0.2.2` (`35/35` PASS, Launchpad `0.2.2-1`), `HostGrid v0.3.3` + `hostgrid-lab v1.1.0` (`7/7` PASS), `mcp-proxmox-rest v3.0.2` (`REQ-109` strict `uid === owner`, npmjs + MCP Registry), `mcp-mikrotik-rest v3.1.0` (`30` tools incl. `mikrotik_plan_maintenance_waves`, `doh`/`vrf`/`ipv6_nd`, IPv6 CIS parity, client mTLS, OIDC JWKS, npmjs + MCP Registry) + `mcp-mikrotik-lab v1.2.0` (`7/7` PASS), `mcp-nginx-proxy-manager v1.3.0` (`40` tools incl. `npm_batch_fleet_audit`, SSRF-pinned OIDC JWKS), `mcp-dockerhub-rest v1.2.1` + `mcp-dockerhub-lab v1.1.0` (`6/6` PASS, npmjs + MCP Registry), `mygit v2.5.3` + `mygit-lab v1.1.0` (`6/6` PASS), and `ops-11x-lab v1.2.0` (`8/8` PASS).
+  - Upgraded `architecture/ops-11x-ecosystem.calm.json` to `QA-11X v3.30`, rotated `docker-compose.qa.yml` pinned Python digest, graduated Wave 2 & Wave 3 out of living `ROADMAP.{md,es.md}`, and dropped bilingual Single-Writer proposals into `docs-11x/propuestas/` and `ops-11x-website/propuestas/`.
+
 ## [1.1.0] - 2026-12-24
 
 ### Added

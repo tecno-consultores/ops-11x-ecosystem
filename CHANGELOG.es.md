@@ -9,6 +9,16 @@ Todos los cierres de olas a nivel de familia, congelaciones de contratos multi-r
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-31
+
+### Añadido
+- **Graduación de Ola 2 y Ola 3 (Lanzamiento del Ecosistema `v2.0.0`):**
+  - Publicado **Paso `2.1` de Ola 2** — nuevo laboratorio Ground-Truth independiente `QA-LAB-11X-STD` [`tecno-consultores/mcp-nginx-proxy-manager-lab`](https://github.com/tecno-consultores/mcp-nginx-proxy-manager-lab) (`v1.0.0`, `6/6` escenarios adversariales offline), ampliando la cobertura a **`8/8` laboratorios Ground-Truth (`82/82` escenarios offline PASS)**.
+  - Codificado **Paso `2.2` de Ola 2** — guardia determinista anti-regresión pre-release (`scripts/pre_release_guard.py`) que verifica `G1–G5` (`## [Unreleased]`, paridad `pnpm`/digests, montajes/variables de contenedores, disciplina de fixtures sintéticos y sincronización Launchpad PPA) junto con `LIC-ISO` de aislamiento de licencias.
+  - Certificado **Paso `2.3` de Ola 2** — suite E2E encadenada offline de federación (`tests/test_federation_e2e.unit.py`) demostrando `mcp-proxmox-rest` Federation Bundle v1 (`.federation.json` + `.sha256`) → `HostGrid` SARIF 2.1.0 (redactado `SEC-06`) → consumo en `ops-11x` con `0` credenciales reales y `0` imports de código entre licencias.
+  - Completado **Paso `3.6` de Ola 3** y todos los lanzamientos menores/parche del ecosistema: `ops-11x v2.1.2` (PyPI, npmjs, MCP Registry, Launchpad `ops-11x-{target,runner}-host 2.1.2-1`), `myapt v0.2.2` + `myapt-lab v0.2.2` (`35/35` PASS, Launchpad `0.2.2-1`), `HostGrid v0.3.3` + `hostgrid-lab v1.1.0` (`7/7` PASS), `mcp-proxmox-rest v3.0.2` (`REQ-109` estricto `uid === owner`, npmjs + MCP Registry), `mcp-mikrotik-rest v3.1.0` (`30` tools incl. `mikrotik_plan_maintenance_waves`, `doh`/`vrf`/`ipv6_nd`, paridad CIS IPv6, mTLS cliente, OIDC JWKS, npmjs + MCP Registry) + `mcp-mikrotik-lab v1.2.0` (`7/7` PASS), `mcp-nginx-proxy-manager v1.3.0` (`40` tools incl. `npm_batch_fleet_audit`, OIDC JWKS con DNS fijado), `mcp-dockerhub-rest v1.2.1` + `mcp-dockerhub-lab v1.1.0` (`6/6` PASS, npmjs + MCP Registry), `mygit v2.5.3` + `mygit-lab v1.1.0` (`6/6` PASS) y `ops-11x-lab v1.2.0` (`8/8` PASS).
+  - Actualizada `architecture/ops-11x-ecosystem.calm.json` a `QA-11X v3.30`, rotado el digest Python fijado en `docker-compose.qa.yml`, graduadas Ola 2 y Ola 3 fuera de `ROADMAP.{md,es.md}` y depositadas propuestas bilingües Single-Writer en `docs-11x/propuestas/` y `ops-11x-website/propuestas/`.
+
 ## [1.1.0] - 2026-12-24
 
 ### Añadido

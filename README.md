@@ -19,20 +19,24 @@
 
 | Role | Repository / Package | License | Current Version | Distribution Channel(s) |
 | :--- | :--- | :---: | :---: | :--- |
-| **Control Plane** | [`tecno-consultores/ops-11x-ecosystem`](https://github.com/tecno-consultores/ops-11x-ecosystem) | `MIT` | `v1.1.0` | Git (`DOCS_ONLY` governance) |
-| **Core Engine** | [`tecno-consultores/ops-11x`](https://github.com/tecno-consultores/ops-11x) | `MIT` | `v2.0.0` | PyPI (`ops-11x`), npmjs (`@sinfallas/mcp-ops-11x`, `9` tools) + MCP Registry, Docker Hub (`sinfallas/base-ops-11x:2.0.0`, `13` tools, zero Ansible), Launchpad PPA (`ops-11x-{target,runner}-host` `2.0.0-1`) |
-| **Day-0/1 APT CLI** | [`sinfallas/myapt`](https://github.com/sinfallas/myapt) | `MIT` | `v0.1.0` | Launchpad PPA (`ppa:sinfallas/stuff`, `myapt` `0.1.0-1`, native DEB822, zero `software-properties-common`) |
+| **Control Plane** | [`tecno-consultores/ops-11x-ecosystem`](https://github.com/tecno-consultores/ops-11x-ecosystem) | `MIT` | `v2.0.0` | Git (`DOCS_ONLY` governance, `G1-G5` guard, Chained Federation E2E) |
+| **Core Engine** | [`tecno-consultores/ops-11x`](https://github.com/tecno-consultores/ops-11x) | `MIT` | `v2.1.2` | PyPI (`ops-11x`), npmjs (`@sinfallas/mcp-ops-11x`, `9` tools) + MCP Registry, Docker Hub (`sinfallas/base-ops-11x:2.0.0`, `13` tools, zero Ansible), Launchpad PPA (`ops-11x-{target,runner}-host` `2.1.2-1`) |
+| **Day-0/1 APT CLI** | [`tecno-consultores/myapt`](https://github.com/tecno-consultores/myapt) | `MIT` | `v0.2.2` | GitHub Releases, Launchpad PPA (`ppa:sinfallas/stuff`, `myapt` `0.2.2-1`, native DEB822, zero `software-properties-common`) |
 | **Docker Role `.deb`** | `midocker` (Launchpad PPA) | `GPL-2.0-only` | `0.2.0-1` | Launchpad PPA (`ppa:sinfallas/stuff`, `debhelper-compat (= 13)`, decoupled from `precicd`) |
-| **Day-2 Fleet CP** | [`tecno-consultores/HostGrid`](https://github.com/tecno-consultores/HostGrid) | `GPL-3.0-only` | `v0.3.2` | GitHub Releases (static Go binaries, `.deb`/`.rpm`, CycloneDX SBOM), Docker Hub multi-arch (`sinfallas/hostgrid-{server,web,relay}`) |
-| **Hypervisor MCP** | [`tecno-consultores/mcp-proxmox-rest`](https://github.com/tecno-consultores/mcp-proxmox-rest) | `MIT` | `v2.2.0` | npmjs (`@sinfallas/mcp-proxmox-rest`, `29` tools incl. `proxmox_provision_guest`) + MCP Registry |
-| **Network MCP** | [`tecno-consultores/mcp-mikrotik-rest`](https://github.com/tecno-consultores/mcp-mikrotik-rest) | `MIT` | `v2.1.0` | npmjs (`@sinfallas/mcp-mikrotik-rest`, `29` tools) + MCP Registry |
-| **Edge Proxy MCP** | [`tecno-consultores/mcp-nginx-proxy-manager`](https://github.com/tecno-consultores/mcp-nginx-proxy-manager) | `MIT` | `v1.1.0` | npmjs (`@sinfallas/mcp-nginx-proxy-manager`, `39` tools) + MCP Registry |
-| **GitOps Peer** | [`sinfallas/mygit`](https://github.com/sinfallas/mygit) | `GPL-2.0-only` | `v2.5.2` | PyPI (`mygit-cli`), GitHub Releases, Launchpad PPA (`ppa:sinfallas/stuff`, `2.5.2-1`) |
-| **Ground-Truth Lab** | [`tecno-consultores/ops-11x-lab`](https://github.com/tecno-consultores/ops-11x-lab) | `MIT` | `v1.1.0` | Local Git clone + Rule Zero Docker (`7/7` scenarios) |
-| **Ground-Truth Lab** | [`tecno-consultores/hostgrid-lab`](https://github.com/tecno-consultores/hostgrid-lab) | `GPL-3.0-only` | `v1.0.0` | Local Git clone + Rule Zero Docker (`7/7` scenarios) |
+| **Day-2 Fleet CP** | [`tecno-consultores/HostGrid`](https://github.com/tecno-consultores/HostGrid) | `GPL-3.0-only` | `v0.3.3` | GitHub Releases (static Go binaries, CycloneDX SBOM), Docker Hub multi-arch (`sinfallas/hostgrid-{server,web,relay}`) |
+| **Hypervisor MCP** | [`tecno-consultores/mcp-proxmox-rest`](https://github.com/tecno-consultores/mcp-proxmox-rest) | `MIT` | `v3.0.2` | npmjs (`@sinfallas/mcp-proxmox-rest`, `29` tools incl. `proxmox_provision_guest`) + MCP Registry |
+| **Network MCP** | [`tecno-consultores/mcp-mikrotik-rest`](https://github.com/tecno-consultores/mcp-mikrotik-rest) | `MIT` | `v3.1.0` | npmjs (`@sinfallas/mcp-mikrotik-rest`, `30` tools incl. `mikrotik_plan_maintenance_waves`) + MCP Registry |
+| **Edge Proxy MCP** | [`tecno-consultores/mcp-nginx-proxy-manager`](https://github.com/tecno-consultores/mcp-nginx-proxy-manager) | `MIT` | `v1.3.0` | npmjs (`@sinfallas/mcp-nginx-proxy-manager`, `40` tools incl. `npm_batch_fleet_audit`, OIDC JWKS) + MCP Registry |
+| **Registry MCP** | [`tecno-consultores/mcp-dockerhub-rest`](https://github.com/tecno-consultores/mcp-dockerhub-rest) | `MIT` | `v1.2.1` | npmjs (`@sinfallas/mcp-dockerhub-rest`, `32` tools) + MCP Registry |
+| **GitOps Peer** | [`sinfallas/mygit`](https://github.com/sinfallas/mygit) | `GPL-2.0-only` | `v2.5.3` | PyPI (`mygit-cli`), GitHub Releases, Launchpad PPA (`ppa:sinfallas/stuff`, `2.5.3-1`) |
+| **Ground-Truth Lab** | [`tecno-consultores/ops-11x-lab`](https://github.com/tecno-consultores/ops-11x-lab) | `MIT` | `v1.2.0` | Local Git clone + Rule Zero Docker (`8/8` scenarios) |
+| **Ground-Truth Lab** | [`tecno-consultores/myapt-lab`](https://github.com/tecno-consultores/myapt-lab) | `MIT` | `v0.2.2` | Local Git clone + Rule Zero Docker (`35/35` scenarios) |
+| **Ground-Truth Lab** | [`tecno-consultores/hostgrid-lab`](https://github.com/tecno-consultores/hostgrid-lab) | `GPL-3.0-only` | `v1.1.0` | Local Git clone + Rule Zero Docker (`7/7` scenarios) |
 | **Ground-Truth Lab** | [`tecno-consultores/mcp-proxmox-lab`](https://github.com/tecno-consultores/mcp-proxmox-lab) | `MIT` | `v1.1.0` | Local Git clone + Rule Zero Docker (`7/7` scenarios) |
-| **Ground-Truth Lab** | [`tecno-consultores/mcp-mikrotik-lab`](https://github.com/tecno-consultores/mcp-mikrotik-lab) | `MIT` | `v1.0.0` | Local Git clone + Rule Zero Docker (`7/7` scenarios) |
-| **Ground-Truth Lab** | [`sinfallas/mygit-lab`](https://github.com/sinfallas/mygit-lab) | `GPL-2.0-only` | `v1.0.0` | Local Git clone + Rule Zero Docker (`6/6` scenarios) |
+| **Ground-Truth Lab** | [`tecno-consultores/mcp-mikrotik-lab`](https://github.com/tecno-consultores/mcp-mikrotik-lab) | `MIT` | `v1.2.0` | Local Git clone + Rule Zero Docker (`7/7` scenarios) |
+| **Ground-Truth Lab** | [`tecno-consultores/mcp-nginx-proxy-manager-lab`](https://github.com/tecno-consultores/mcp-nginx-proxy-manager-lab) | `MIT` | `v1.0.0` | Local Git clone + Rule Zero Docker (`6/6` scenarios) |
+| **Ground-Truth Lab** | [`tecno-consultores/mcp-dockerhub-lab`](https://github.com/tecno-consultores/mcp-dockerhub-lab) | `MIT` | `v1.1.0` | Local Git clone + Rule Zero Docker (`6/6` scenarios) |
+| **Ground-Truth Lab** | [`sinfallas/mygit-lab`](https://github.com/sinfallas/mygit-lab) | `GPL-2.0-only` | `v1.1.0` | Local Git clone + Rule Zero Docker (`6/6` scenarios) |
 | **Public Portal** | [`tecno-consultores/ops-11x-website`](https://github.com/tecno-consultores/ops-11x-website) | `MIT` | `v1.1.0` | Cloudflare Pages (`https://ops-11x.tecnoconsultores.net/`) |
 
 ---

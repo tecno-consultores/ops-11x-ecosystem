@@ -22,15 +22,15 @@ help:
 qa-lint:
 	@echo "🔍 [qa-lint] Control-plane Python lint (ruff + mypy --strict)..."
 	@docker compose --project-directory "$(PROJECT_DIR)" -f "$(COMPOSE_FILE)" run --rm -T -u "$(QA_UID):$(QA_GID)" qa-python bash -euo pipefail -c '\
-		ruff check tests/ && \
-		ruff format --check tests/ && \
-		mypy --strict --cache-dir=/tmp/mypy-cache tests/test_control_plane.unit.py tests/lab/run-lab.py'
+		ruff check scripts/ tests/ && \
+		ruff format --check scripts/ tests/ && \
+		mypy --strict --cache-dir=/tmp/mypy-cache scripts/pre_release_guard.py tests/test_control_plane.unit.py tests/test_federation_e2e.unit.py tests/lab/run-lab.py'
 	@echo "✅ [qa-lint] 0 errors."
 
 qa-unit:
 	@echo "🧪 [qa-unit] Control-plane Pytest suite..."
 	@docker compose --project-directory "$(PROJECT_DIR)" -f "$(COMPOSE_FILE)" run --rm -T -u "$(QA_UID):$(QA_GID)" qa-python \
-		pytest -q --import-mode=importlib --tb=short -o cache_dir=/tmp/pytest-cache tests/test_control_plane.unit.py
+		pytest -q --import-mode=importlib --tb=short -o cache_dir=/tmp/pytest-cache tests/test_control_plane.unit.py tests/test_federation_e2e.unit.py
 	@echo "✅ [qa-unit] Control-plane contracts verified."
 
 qa-lab:

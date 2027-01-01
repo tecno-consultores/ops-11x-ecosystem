@@ -4,7 +4,7 @@
 
 services:
   qa-python:
-    image: sinfallas/base-python-uv:3.15@sha256:b7b2fe03853e3e26229d3f61bb0a92ccfae3251b450eb402cd5f9c57e0e530f7
+    image: sinfallas/base-python-uv:3.15@sha256:f6a7cb6b8944065617848b8fe875580e75e0296c318fff4a0465b89f1390610c
     pull_policy: if_not_present
     mem_limit: 512m
     restart: "no"
@@ -30,7 +30,7 @@ services:
     working_dir: /repo
 
   qa-lab:
-    image: sinfallas/base-python-uv:3.15@sha256:b7b2fe03853e3e26229d3f61bb0a92ccfae3251b450eb402cd5f9c57e0e530f7
+    image: sinfallas/base-python-uv:3.15@sha256:f6a7cb6b8944065617848b8fe875580e75e0296c318fff4a0465b89f1390610c
     pull_policy: if_not_present
     mem_limit: 512m
     restart: "no"

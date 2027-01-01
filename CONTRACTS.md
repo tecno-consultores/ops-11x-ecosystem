@@ -16,13 +16,14 @@ Status legend: `🟡 Planned` · `✅ Frozen` (schema/contract verified offline 
 
 | Contract / Artifact | Producer | Consumer(s) | Version | Key Invariants & Guards | Status |
 | :--- | :--- | :--- | :---: | :--- | :---: |
-| `QA-11X ↔ Ops-11X` Freeze Ledgers (`contracts/v1.{0,1}.0-freeze.json`, `contracts/v2.0.0-freeze.json`) | `qa-11x`, `ops-11x` (`v2.0.0`) | `ops-11x` (`deploy_gate`, `verify_deploy`, MCP `9` tools) | `"1.0.0"` / `"1.1.0"` / `"2.0.0"` | Preserves `v1.0.0` & `v1.1.0` untouched; freezes `v2.0.0` 9-tool MCP ceiling (`verify_live_deployment`), `schema_version: "2.0"` (`ghcr`, `ssh_forced_command`), cloud-only OpenTofu, fail-closed `.cosign.bundle` & `--dr-receipt` | ✅ Frozen (`ops-11x v2.0.0`) |
-| **Curated Proxmox Guest Provisioning Contract** (`proxmox_provision_guest`, ADR-0009) | `mcp-proxmox-rest` (`v2.2.0`) | AI agents, `ops-11x` (`provisioner: "mcp-proxmox-rest"`), `HostGrid` | `"2.2.0"` | `29` MCP tools, 100% `PVEAPIToken`, official Ubuntu 26.04 templates/images, Safe Mode v2 + `PlanStore`, Docker-LXC stopped handoff (`start: 0` + `manual_next_step`), `pbs_backup_coverage`, non-destructive `UPID_TIMEOUT` | ✅ Frozen (`v2.2.0`) |
-| **Proxmox → HostGrid Federation Bundle v1** (`<target>.federation.json` + `.sha256`) | `mcp-proxmox-rest` | `HostGrid` | `"1.0"` | Local `0600` file exchange correlating PVE hypervisor FQDNs with HostGrid Linux patching inventories; `0` runtime code coupling (`MIT` → `GPL-3.0-only`) | ✅ Frozen (`v2.2.0`) |
-| **HostGrid → Hub / Ops SARIF 2.1.0** (`export_host_report` / `GET /api/v1/reports/hosts/{id}?format=sarif`) | `HostGrid` | `ops-11x`, `qa-11x-hub` | `"2.1.0"` | `SEC-06` redacted SARIF (`0` cleartext secrets/snippets), `0` shared credentials, `0` runtime code coupling (`GPL-3.0-only` → `MIT`) | ✅ Frozen (`v0.3.2`) |
-| **Official MCP Registry Manifests** (`server.json` + `.claude-plugin/` + `gemini-extension.json` + `*.calm.json`) | `ops-11x`, `mcp-proxmox-rest`, `mcp-mikrotik-rest`, `mcp-nginx-proxy-manager` | Official MCP Registry, `npmjs`, IDE clients | SemVer parity | Exact version parity across all `6` manifests, `server.json` `description <= 100` chars, `npmjs`-only package declaration for standalone MCPs | ✅ Frozen |
-| **Ground-Truth Laboratories (`QA-LAB-11X-STD`)** (`run-lab.sh --json all`) | `ops-11x-lab` (`7/7`), `mcp-proxmox-lab` (`7/7`), `hostgrid-lab` (`7/7`), `mcp-mikrotik-lab` (`7/7`), `mygit-lab` (`6/6`) | All sibling repos, `docs-11x` | `"1.1.0"` | `34/34` scenarios PASS offline, `--network none --read-only --cap-drop=ALL`, `QA_MAX_CONCURRENT_CONTAINERS=1`, `:ro` upstream mount, `--json <= 2 KB`, `0` ANSI, Zero-Footprint SHA-256 | ✅ Frozen (`v1.1.0`) |
-| **Launchpad Manual `.deb` Payloads & Native DEB822 Bootstrap** (`ppa:sinfallas/stuff`) | `ops-11x` (`2.0.0-1`), `midocker` (`0.2.0-1`), `myapt` (`0.1.0-1`), `mygit` (`2.5.2-1`) | Ubuntu `24.04` (`noble`) & `26.04` (`resolute`) hosts | DEB822 | Native `/etc/apt/sources.list.d/sinfallas-stuff.sources` + `/etc/apt/keyrings/sinfallas-stuff.asc` (`6CBDF4AC1D98F36A67068B77AF4A89A7FBBEBFF2`); zero `software-properties-common` / `add-apt-repository`; zero `.deb` GitHub Actions APT publishing | ✅ Frozen |
+| `QA-11X ↔ Ops-11X` Freeze Ledgers (`contracts/v1.{0,1}.0-freeze.json`, `contracts/v2.0.0-freeze.json`) | `qa-11x`, `ops-11x` (`v2.0.0` → `v2.1.2`) | `ops-11x` (`deploy_gate`, `verify_deploy`, MCP `9` tools) | `"1.0.0"` / `"1.1.0"` / `"2.0.0"` | Preserves `v1.0.0` & `v1.1.0` untouched; freezes `v2.0.0` 9-tool MCP ceiling (`verify_live_deployment`), `schema_version: "2.0"` (`ghcr`, `ssh_forced_command`), cloud-only OpenTofu, fail-closed `.cosign.bundle` & `--dr-receipt` | ✅ Frozen (`ops-11x v2.1.2`) |
+| **Curated Proxmox Guest Provisioning Contract** (`proxmox_provision_guest`, ADR-0009) | `mcp-proxmox-rest` (`v2.2.0` → `v3.0.2`) | AI agents, `ops-11x` (`provisioner: "mcp-proxmox-rest"`), `HostGrid` | `"3.0.2"` | `29` MCP tools, 100% `PVEAPIToken`, official Ubuntu 26.04 templates/images, Safe Mode v2 + `PlanStore` (`REQ-109` strict `uid === owner`), Docker-LXC stopped handoff (`start: 0` + `manual_next_step`), `pbs_backup_coverage`, non-destructive `UPID_TIMEOUT` | ✅ Frozen (`v3.0.2`) |
+| **Proxmox → HostGrid Federation Bundle v1** (`<target>.federation.json` + `.sha256`) | `mcp-proxmox-rest` | `HostGrid` | `"1.0"` | Local `0600` file exchange correlating PVE hypervisor FQDNs with HostGrid Linux patching inventories; `0` runtime code coupling (`MIT` → `GPL-3.0-only`); certified offline via `tests/test_federation_e2e.unit.py` | ✅ Frozen (`v3.0.2`) |
+| **HostGrid → Hub / Ops SARIF 2.1.0** (`export_host_report` / `GET /api/v1/reports/hosts/{id}?format=sarif`) | `HostGrid` | `ops-11x`, `qa-11x-hub` | `"2.1.0"` | `SEC-06` redacted SARIF (`0` cleartext secrets/snippets), `0` shared credentials, `0` runtime code coupling (`GPL-3.0-only` → `MIT`); certified offline via `tests/test_federation_e2e.unit.py` | ✅ Frozen (`v0.3.3`) |
+| **Official MCP Registry Manifests** (`server.json` + `.claude-plugin/` + `gemini-extension.json` + `*.calm.json`) | `ops-11x`, `mcp-proxmox-rest`, `mcp-mikrotik-rest`, `mcp-nginx-proxy-manager`, `mcp-dockerhub-rest` | Official MCP Registry, `npmjs`, IDE clients | SemVer parity | Exact version parity across all manifests, `server.json` `description <= 100` chars, `npmjs`-only package declaration for standalone MCPs | ✅ Frozen |
+| **Ground-Truth Laboratories (`QA-LAB-11X-STD`)** (`run-lab.sh --json all`) | `ops-11x-lab` (`8/8`), `myapt-lab` (`35/35`), `mcp-proxmox-lab` (`7/7`), `hostgrid-lab` (`7/7`), `mcp-mikrotik-lab` (`7/7`), `mcp-nginx-proxy-manager-lab` (`6/6`), `mcp-dockerhub-lab` (`6/6`), `mygit-lab` (`6/6`) | All sibling repos, `docs-11x` | `"2.0.0"` | `82/82` scenarios PASS offline across `8/8` labs, `--network none --read-only --cap-drop=ALL`, `QA_MAX_CONCURRENT_CONTAINERS=1`, `:ro` upstream mount, `--json <= 2 KB`, `0` ANSI, Zero-Footprint SHA-256 | ✅ Frozen (`v2.0.0`) |
+| **Launchpad Manual `.deb` Payloads & Native DEB822 Bootstrap** (`ppa:sinfallas/stuff`) | `ops-11x` (`2.1.2-1`), `midocker` (`0.2.0-1`), `myapt` (`0.2.2-1`), `mygit` (`2.5.3-1`) | Ubuntu `24.04` (`noble`) & `26.04` (`resolute`) hosts | DEB822 | Native `/etc/apt/sources.list.d/sinfallas-stuff.sources` + `/etc/apt/keyrings/sinfallas-stuff.asc` (`6CBDF4AC1D98F36A67068B77AF4A89A7FBBEBFF2`); zero `software-properties-common` / `add-apt-repository`; zero `.deb` GitHub Actions APT publishing | ✅ Frozen |
+| **Pre-Release Anti-Regression Guard & Federation Verifier** (`scripts/pre_release_guard.py`) | `ops-11x-ecosystem` (`v2.0.0`) | All `17` Ops-11X repositories & `bzr/*` mirrors | `"2.0.0"` | Deterministic offline enforcement of `G1–G5` + `LIC-ISO` license isolation and chained Proxmox → HostGrid → Ops-11X SARIF federation checks | ✅ Frozen (`v2.0.0`) |
 | **Unified Technical Docs Single-Writer Inbox** (`docs-11x/propuestas/*.md`) | All Ops-11X repos | `tecno-consultores/docs-11x` | `SEC-06` | Sibling agents never edit tracked files in `docs-11x`; verified EN/ES updates drop into `docs-11x/propuestas/YYYY-MM-DD-<project>-<slug>.md` | ✅ Frozen |
 
 ---
@@ -31,13 +32,13 @@ Status legend: `🟡 Planned` · `✅ Frozen` (schema/contract verified offline 
 
 | Ownership Domain | Canonical Owner | License | Integration Boundary (`0` Cross-License Runtime Imports) |
 | :--- | :--- | :---: | :--- |
-| **On-Prem Proxmox Provisioning & PBS Coverage** | `mcp-proxmox-rest` (`v2.2.0`, `29` tools) | `MIT` | REST API (`PVEAPIToken`), Safe Mode v2 `PlanStore`, Federation Bundle v1 JSON |
-| **Cloud IaC (AWS/Azure OpenTofu), CI/CD Blueprints, Deploy Gate & `verify-deploy`** | `ops-11x` (`v2.0.0`, `9` MCP tools) + `ops-11x-{target,runner}-host` (`2.0.0-1`) | `MIT` | Frozen JSON/SARIF contracts, SSH `ForceCommand`, GitHub Actions & GitLab CI YAML |
-| **Day-0/1 Native DEB822 APT Provisioning** | `myapt` (`v0.1.0`, Launchpad PPA `ppa:sinfallas/stuff`) | `MIT` | External CLI binary (`0` runtime code coupling into copyleft packages) |
+| **On-Prem Proxmox Provisioning & PBS Coverage** | `mcp-proxmox-rest` (`v3.0.2`, `29` tools) | `MIT` | REST API (`PVEAPIToken`), Safe Mode v2 `PlanStore` (`REQ-109`), Federation Bundle v1 JSON |
+| **Cloud IaC (AWS/Azure OpenTofu), CI/CD Blueprints, Deploy Gate & `verify-deploy`** | `ops-11x` (`v2.1.2`, `9` MCP tools) + `ops-11x-{target,runner}-host` (`2.1.2-1`) | `MIT` | Frozen JSON/SARIF contracts, SSH `ForceCommand`, GitHub Actions & GitLab CI YAML |
+| **Day-0/1 Native DEB822 APT Provisioning** | `myapt` (`v0.2.2`, Launchpad PPA `ppa:sinfallas/stuff`) & `myapt-lab` | `MIT` | External CLI binary (`0` runtime code coupling into copyleft packages) |
 | **Docker Engine & AI Tooling Metapackage** | `midocker` (`0.2.0-1`, Launchpad PPA `ppa:sinfallas/stuff`) | `GPL-2.0-only` | Standalone `.deb` package (`Depends:` includes `docker-model-plugin`, `cagent`, `docker-sbx`); `0` imports into MIT repos |
-| **AI-Safe GitOps CLI** | `mygit` (`v2.5.2`) & `mygit-lab` (`sinfallas/*`) | `GPL-2.0-only` | Invoked strictly as an external CLI binary (`mygit --json`, `QA-GIT-GATE-01`); `0` code imports |
-| **Day-2 Linux Patching, Offline CVEs & Drift** | `HostGrid` (`v0.3.2`) & `hostgrid-lab` | `GPL-3.0-only` | Communicates with `MIT` repos strictly via Federation Bundle JSON, SARIF 2.1.0, and HTTP/CLI contracts (`0` shared libraries) |
-| **Network & Edge Proxy MCPs + Control Plane / Portal** | `mcp-mikrotik-rest`, `mcp-nginx-proxy-manager`, `ops-11x-ecosystem`, `ops-11x-website` | `MIT` | Standalone `npmjs`-only MCPs & static/governance repositories |
+| **AI-Safe GitOps CLI** | `mygit` (`v2.5.3`) & `mygit-lab` (`v1.1.0`, `sinfallas/*`) | `GPL-2.0-only` | Invoked strictly as an external CLI binary (`mygit --json`, `QA-GIT-GATE-01`); `0` code imports |
+| **Day-2 Linux Patching, Offline CVEs & Drift** | `HostGrid` (`v0.3.3`) & `hostgrid-lab` (`v1.1.0`) | `GPL-3.0-only` | Communicates with `MIT` repos strictly via Federation Bundle JSON, SARIF 2.1.0, and HTTP/CLI contracts (`0` shared libraries) |
+| **Network, Edge Proxy & Registry MCPs + Control Plane / Portal** | `mcp-mikrotik-rest` (`v3.1.0`, `30` tools), `mcp-nginx-proxy-manager` (`v1.3.0`, `40` tools), `mcp-dockerhub-rest` (`v1.2.1`, `32` tools), `ops-11x-ecosystem` (`v2.0.0`), `ops-11x-website` | `MIT` | Standalone `npmjs`-only MCPs & static/governance repositories |
 
 ---
 
@@ -55,14 +56,15 @@ Status legend: `🟡 Planned` · `✅ Frozen` (schema/contract verified offline 
 
 | Repository / Package | PyPI | npmjs + MCP Registry | Docker Hub | GitHub Releases | Launchpad PPA (`ppa:sinfallas/stuff`) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **`ops-11x`** | `ops-11x` (`2.0.0`) | `@sinfallas/mcp-ops-11x` (`2.0.0`) | `sinfallas/base-ops-11x:2.0.0` | `v2.0.0` | `ops-11x-{target,runner}-host` (`2.0.0-1`) |
-| **`myapt`** | — | — | — | `v0.1.0` | `myapt` (`0.1.0-1`, `noble`/`resolute`) |
+| **`ops-11x`** | `ops-11x` (`2.1.2`) | `@sinfallas/mcp-ops-11x` (`2.1.2`) | `sinfallas/base-ops-11x:2.0.0` | `v2.1.2` | `ops-11x-{target,runner}-host` (`2.1.2-1`) |
+| **`myapt`** | — | — | — | `v0.2.2` | `myapt` (`0.2.2-1`, `noble`/`resolute`) |
 | **`midocker`** | — | — | — | — | `midocker` (`0.2.0-1`, `noble`/`resolute`) |
-| **`HostGrid`** | — | — *(embedded `hostgrid-mcp`)* | `sinfallas/hostgrid-{server,web,relay}:0.3.2` (`amd64`/`arm64`) | `v0.3.2` (`17` assets: binaries, `.deb`/`.rpm`, SBOM) | — |
-| **`mcp-proxmox-rest`** | — | `@sinfallas/mcp-proxmox-rest` (`2.2.0`) | — *(`npmjs`-only)* | `v2.2.0` | — |
-| **`mcp-mikrotik-rest`** | — | `@sinfallas/mcp-mikrotik-rest` (`2.1.0`) | — *(`npmjs`-only)* | `v2.1.0` | — |
-| **`mcp-nginx-proxy-manager`** | — | `@sinfallas/mcp-nginx-proxy-manager` (`1.1.0`) | — *(`npmjs`-only)* | `v1.1.0` | — |
-| **`mygit`** | `mygit-cli` (`2.5.2`) | — | — | `v2.5.2` | `mygit` (`2.5.2-1`, `noble`/`resolute`) |
+| **`HostGrid`** | — | — *(embedded `hostgrid-mcp`)* | `sinfallas/hostgrid-{server,web,relay}:0.3.3` (`amd64`/`arm64`) | `v0.3.3` (static binaries, SBOM) | — |
+| **`mcp-proxmox-rest`** | — | `@sinfallas/mcp-proxmox-rest` (`3.0.2`) | — *(`npmjs`-only)* | `v3.0.2` | — |
+| **`mcp-mikrotik-rest`** | — | `@sinfallas/mcp-mikrotik-rest` (`3.1.0`) | — *(`npmjs`-only)* | `v3.1.0` | — |
+| **`mcp-nginx-proxy-manager`** | — | `@sinfallas/mcp-nginx-proxy-manager` (`1.3.0`) | — *(`npmjs`-only)* | `v1.3.0` | — |
+| **`mcp-dockerhub-rest`** | — | `@sinfallas/mcp-dockerhub-rest` (`1.2.1`) | — *(`npmjs`-only)* | `v1.2.1` | — |
+| **`mygit`** | `mygit-cli` (`2.5.3`) | — | — | `v2.5.3` | `mygit` (`2.5.3-1`, `noble`/`resolute`) |
 
 ---
 
